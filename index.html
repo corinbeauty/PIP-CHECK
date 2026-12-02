@@ -2401,8 +2401,10 @@
         };
 
         const COLLECTION_NAME = "pip_cases";
+        const APP_ARTIFACT_ID = "bulaosong-pip";
+        const COLLECTION_PATH = `artifacts/${APP_ARTIFACT_ID}/public/data/${COLLECTION_NAME}`;
         const LOCAL_BACKUP_KEY = "bulaosong_pip_v15_cases";
-        const REST_BASE = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/${COLLECTION_NAME}?key=${firebaseConfig.apiKey}`;
+        const REST_BASE = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/${COLLECTION_PATH}?key=${firebaseConfig.apiKey}`;
 
         let db = null;
         let auth = null;
@@ -2495,10 +2497,14 @@
         }
 
         async function restSetDoc(docId, dataObj) {
-            const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/${COLLECTION_NAME}/${encodeURIComponent(docId)}?key=${firebaseConfig.apiKey}`;
+            const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/${COLLECTION_PATH}/${encodeURIComponent(docId)}?key=${firebaseConfig.apiKey}`;
+            const token = auth?.currentUser ? await auth.currentUser.getIdToken() : null;
+            const headers = { "Content-Type": "application/json" };
+            if (token) headers["Authorization"] = `Bearer ${token}`;
+
             const res = await fetch(url, {
                 method: "PATCH",
-                headers: { "Content-Type": "application/json" },
+                headers,
                 body: JSON.stringify({
                     fields: Object.fromEntries(
                         Object.keys(dataObj).map((k) => [k, toFirestoreValue(dataObj[k])])
@@ -2510,15 +2516,21 @@
         }
 
         async function restGetDoc(docId) {
-            const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/${COLLECTION_NAME}/${encodeURIComponent(docId)}?key=${firebaseConfig.apiKey}`;
-            const res = await fetch(url);
+            const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/${COLLECTION_PATH}/${encodeURIComponent(docId)}?key=${firebaseConfig.apiKey}`;
+            const token = auth?.currentUser ? await auth.currentUser.getIdToken() : null;
+            const headers = token ? { "Authorization": `Bearer ${token}` } : {};
+
+            const res = await fetch(url, { headers });
             if (res.status === 404) return null;
             if (!res.ok) throw new Error(`REST GET ${res.status}`);
             return parseFirestoreDoc(await res.json());
         }
 
         async function restListDocs() {
-            const res = await fetch(REST_BASE);
+            const token = auth?.currentUser ? await auth.currentUser.getIdToken() : null;
+            const headers = token ? { "Authorization": `Bearer ${token}` } : {};
+
+            const res = await fetch(REST_BASE, { headers });
             if (!res.ok) throw new Error(`REST LIST ${res.status}`);
             const json = await res.json();
             const map = {};
@@ -2530,8 +2542,11 @@
         }
 
         async function restDeleteDoc(docId) {
-            const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/${COLLECTION_NAME}/${encodeURIComponent(docId)}?key=${firebaseConfig.apiKey}`;
-            const res = await fetch(url, { method: "DELETE" });
+            const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/${COLLECTION_PATH}/${encodeURIComponent(docId)}?key=${firebaseConfig.apiKey}`;
+            const token = auth?.currentUser ? await auth.currentUser.getIdToken() : null;
+            const headers = token ? { "Authorization": `Bearer ${token}` } : {};
+
+            const res = await fetch(url, { method: "DELETE", headers });
             if (!res.ok && res.status !== 404) throw new Error(`REST DELETE ${res.status}`);
         }
 
@@ -2637,7 +2652,7 @@
             if (db) {
                 try {
                     updateFirebaseStatus(true, "同步至雲端中...");
-                    await setDoc(doc(db, COLLECTION_NAME, docId), payload, { merge: true });
+                    await setDoc(doc(db, COLLECTION_PATH, docId), payload, { merge: true });
                     cloudSaved = true;
                 } catch (sdkErr) {
                     console.warn("Firestore SDK 寫入改走 REST 備援:", sdkErr);
@@ -2674,7 +2689,7 @@
 
             if (db) {
                 try {
-                    const snapshot = await getDocs(collection(db, COLLECTION_NAME));
+                    const snapshot = await getDocs(collection(db, COLLECTION_PATH));
                     snapshot.forEach((docSnap) => {
                         casesMap[docSnap.id] = docSnap.data();
                     });
@@ -2741,7 +2756,7 @@
 
             if (db) {
                 try {
-                    const snap = await getDoc(doc(db, COLLECTION_NAME, docId));
+                    const snap = await getDoc(doc(db, COLLECTION_PATH, docId));
                     if (snap.exists()) caseData = snap.data();
                 } catch (sdkErr) {
                     console.warn("SDK 單筆讀取改走 REST:", sdkErr);
@@ -2778,7 +2793,7 @@
             try { await authReadyPromise; } catch (_) {}
             if (db) {
                 try {
-                    await deleteDoc(doc(db, COLLECTION_NAME, docId));
+                    await deleteDoc(doc(db, COLLECTION_PATH, docId));
                 } catch (e) {
                     console.warn("SDK 刪除改走 REST:", e);
                 }
