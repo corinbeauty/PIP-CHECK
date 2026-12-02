@@ -649,7 +649,7 @@
                         <div class="text-left sm:text-right text-[10px] text-slate-700 leading-snug space-y-0.5">
                             <p><strong>文件編號：</strong><span class="font-mono font-bold">PIP-01</span>（個案：<span class="bind-caseId font-mono font-bold text-[#B45309]">PIP-2026-001</span>）</p>
                             <p><strong>啟動日期：</strong><span class="bind-rocStartDate font-semibold">民國115年12月1日</span></p>
-                            <p><strong>改善期間：</strong>自正式通知日起30日（至 <span class="bind-endDate font-mono">2027-01-30</span>）</p>
+                            <p><strong>改善期間：</strong>自正式通知日起30日（至 <span class="bind-endDate font-mono">2026-12-31</span>）</p>
                             <p><strong>適用單位：</strong><span class="bind-store font-semibold">不老松中清店</span></p>
                         </div>
                     </div>
@@ -681,7 +681,7 @@
                         <li class="sm:col-span-2">員工工作成果及相關管理紀錄（上述資料將依實際發生日期及內容整理，並提供員工就相關事項陳述意見之機會）。</li>
                     </ol>
 
-                    <div class="section-bar">三、改善期間及方式（自正式通知日起60日，分階段進行）</div>
+                    <div class="section-bar">三、改善期間及方式（自正式通知日起30日，分階段進行）</div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px]">
                         <div class="p-1.5 bg-slate-50 border border-slate-300 rounded"><strong>第一階段：</strong>改善項目說明及執行。</div>
                         <div class="p-1.5 bg-slate-50 border border-slate-300 rounded"><strong>第二階段：</strong>改善成果追蹤及階段性評估。</div>
@@ -776,7 +776,7 @@
                             <th>現任職務</th><td class="font-bold bind-role"></td>
                             <th>到職日期</th><td class="font-mono bind-hireDate"></td>
                             <th>直屬主管</th><td class="bind-managerName"></td>
-                            <th>歷史資料整理</th>
+                            <th>歷史資料整理日</th>
                             <td>
                                 <input type="date" id="pip02-compileDate" value="2026-12-01" class="form-input text-[10px] py-0.5">
                                 <div class="print-full-text"></div>
@@ -950,7 +950,7 @@
                         <div><span class="block text-slate-500">門市</span><div class="auto-bound-field w-full bind-store"></div></div>
                         <div><span class="block text-slate-500">計畫啟動日</span><div class="auto-bound-field w-full bind-startDate font-mono"></div></div>
                         <div><span class="block text-slate-500">改善截止日</span><div class="auto-bound-field w-full bind-endDate font-mono text-[#B45309]"></div></div>
-                        <div><span class="block text-slate-500">改善期間</span><div class="auto-bound-field w-full">60日</div></div>
+                        <div><span class="block text-slate-500">改善期間</span><div class="auto-bound-field w-full">30日</div></div>
                         <div><span class="block text-slate-500">負責主管</span><div class="auto-bound-field w-full bind-managerName"></div></div>
                     </div>
 
@@ -1528,7 +1528,7 @@
                         <div><span class="block text-slate-500">原任職務</span><div class="auto-bound-field w-full bind-role"></div></div>
                         <div><span class="block text-slate-500">啟動日期</span><div class="auto-bound-field w-full bind-startDate font-mono"></div></div>
                         <div><span class="block text-slate-500">結束日期</span><div class="auto-bound-field w-full bind-endDate font-mono"></div></div>
-                        <div><label class="block font-medium text-slate-600">實際天數</label><input type="text" value="60日" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></div>
+                        <div><label class="block font-medium text-slate-600">實際天數</label><input type="text" value="30日" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></div>
                     </div>
 
                     <div class="section-bar">二、最終改善成果</div>
@@ -1996,11 +1996,11 @@
             return `民國${rocYear}年${parseInt(parts[1], 10)}月${parseInt(parts[2], 10)}日`;
         }
 
-        function calcPlus60Days(isoDate) {
+        function calcPlus30Days(isoDate) {
             if (!isoDate) return "";
             const d = new Date(isoDate);
             if (isNaN(d.getTime())) return "";
-            d.setDate(d.getDate() + 60);
+            d.setDate(d.getDate() + 30);
             return d.toISOString().split("T")[0];
         }
 
@@ -2013,7 +2013,7 @@
             const hireDate = document.getElementById("mp-hireDate").value;
             const managerName = document.getElementById("mp-managerName").value.trim();
             const startDate = document.getElementById("mp-startDate").value;
-            const endDate = calcPlus60Days(startDate);
+            const endDate = calcPlus30Days(startDate);
             const rocStartDate = toRocDateString(startDate);
 
             document.querySelectorAll(".bind-caseId").forEach((el) => (el.textContent = caseId));
