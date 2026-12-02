@@ -2048,7 +2048,7 @@
                             if (!nextTable || !nextTable.classList.contains("overflow-cont-table")) {
                                 const banner = document.createElement("div");
                                 banner.className = "overflow-next-page-banner";
-                                banner.innerHTML = `<span>⬇ 超出紅框內容已自動移至第 ${pageIndex} 頁（列印時自動換頁）</span><span>續下頁（第 ${pageIndex} 頁）</span>`;
+                                banner.innerHTML = `<span>⬇ （列印時自動換頁）</span><span>續下頁（第 ${pageIndex} 頁）</span>`;
                                 child.after(banner);
 
                                 nextTable = document.createElement("table");
@@ -2068,7 +2068,7 @@
                     // 整塊區塊（例如簽核區、附錄區塊）超出紅框底線時，在前方插入強制換頁線移至下一頁
                     const banner = document.createElement("div");
                     banner.className = "overflow-next-page-banner";
-                    banner.innerHTML = `<span>⬇ 超出紅框內容已自動移至第 ${pageIndex} 頁（列印時自動換頁）</span><span>續下頁（第 ${pageIndex} 頁）</span>`;
+                    banner.innerHTML = `<span>⬇ （列印時自動換頁）</span><span>續下頁（第 ${pageIndex} 頁）</span>`;
                     child.before(banner);
                     overflowCount++;
                     pageIndex++;
