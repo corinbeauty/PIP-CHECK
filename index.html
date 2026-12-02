@@ -2386,8 +2386,7 @@
             doc,
             setDoc,
             getDoc,
-            getDocs,
-            deleteDoc
+            getDocs
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -2539,15 +2538,6 @@
                 if (parsed && parsed.id) map[parsed.id] = parsed;
             });
             return map;
-        }
-
-        async function restDeleteDoc(docId) {
-            const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/(default)/documents/${COLLECTION_PATH}/${encodeURIComponent(docId)}?key=${firebaseConfig.apiKey}`;
-            const token = auth?.currentUser ? await auth.currentUser.getIdToken() : null;
-            const headers = token ? { "Authorization": `Bearer ${token}` } : {};
-
-            const res = await fetch(url, { method: "DELETE", headers });
-            if (!res.ok && res.status !== 404) throw new Error(`REST DELETE ${res.status}`);
         }
 
         function serializeCurrentCase() {
@@ -2741,7 +2731,6 @@
                                 </div>
                             </div>
                             <div class="flex items-center justify-end gap-2 pt-1 border-t border-slate-100">
-                                <button type="button" onclick="window.deleteCloudCase('${key}')" class="px-2.5 py-1 text-[11px] text-red-600 hover:bg-red-50 rounded transition">刪除</button>
                                 <button type="button" onclick="window.loadCloudCase('${key}')" class="px-3 py-1 text-xs font-semibold bg-[#0F172A] hover:bg-slate-700 text-white rounded-lg transition">載入此員工檔案</button>
                             </div>
                         </div>
@@ -2783,27 +2772,6 @@
             } else {
                 window.showToast(`找不到檔案 ${docId}。`);
             }
-        };
-
-        window.deleteCloudCase = async function (docId) {
-            const localMap = readLocalBackupMap();
-            delete localMap[docId];
-            writeLocalBackupMap(localMap);
-
-            try { await authReadyPromise; } catch (_) {}
-            if (db) {
-                try {
-                    await deleteDoc(doc(db, COLLECTION_PATH, docId));
-                } catch (e) {
-                    console.warn("SDK 刪除改走 REST:", e);
-                }
-            }
-            try {
-                await restDeleteDoc(docId);
-            } catch (_) {}
-
-            window.fetchAllCloudCases();
-            window.showToast(`已刪除檔案 ${docId}。`);
         };
 
         window.createNewEmployeeCase = function () {
