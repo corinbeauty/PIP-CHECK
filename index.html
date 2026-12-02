@@ -723,7 +723,7 @@
                         <div><span class="block text-slate-500">職務</span><div class="auto-bound-field w-full bind-role"></div></div>
                         <div>
                             <label class="block text-slate-500">通知日期</label>
-                            <input type="date" id="pip01-notifyDate" value="2026-12-01" class="form-input text-[10px] py-0.5 font-semibold">
+                            <input type="date" id="pip01-notifyDate" value="2026-12-01" oninput="window.handleNotifyDateChange(this.value)" onchange="window.handleNotifyDateChange(this.value)" class="form-input text-[10px] py-0.5 font-semibold">
                             <div class="print-full-text"></div>
                         </div>
                         <div><span class="block text-slate-500">主管姓名</span><div class="auto-bound-field w-full bind-managerName"></div></div>
@@ -2004,6 +2004,21 @@
             return d.toISOString().split("T")[0];
         }
 
+        window.handleNotifyDateChange = function (newDate) {
+            if (!newDate) return;
+            const notifyInput = document.getElementById("pip01-notifyDate");
+            if (notifyInput) notifyInput.dataset.touched = "true";
+            const masterStartInput = document.getElementById("mp-startDate");
+            if (masterStartInput) masterStartInput.value = newDate;
+
+            const endDate = calcPlus30Days(newDate);
+            const rocStartDate = toRocDateString(newDate);
+            document.querySelectorAll(".bind-startDate").forEach((el) => (el.textContent = newDate));
+            document.querySelectorAll(".bind-rocStartDate").forEach((el) => (el.textContent = rocStartDate));
+            document.querySelectorAll(".bind-endDate").forEach((el) => (el.textContent = endDate || "—"));
+            syncPrintTextBlocks();
+        };
+
         window.handleMasterProfileChange = function () {
             const caseId = document.getElementById("mp-caseId").value.trim() || "PIP-2026-001";
             const empName = document.getElementById("mp-empName").value.trim();
@@ -2028,7 +2043,7 @@
             document.querySelectorAll(".bind-endDate").forEach((el) => (el.textContent = endDate || "—"));
 
             const notifyInput = document.getElementById("pip01-notifyDate");
-            if (notifyInput && startDate && !notifyInput.dataset.touched) {
+            if (notifyInput && startDate) {
                 notifyInput.value = startDate;
             }
             syncPrintTextBlocks();
