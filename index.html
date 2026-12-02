@@ -1202,36 +1202,6 @@
                         <div><label class="block font-semibold text-slate-700">附件</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
                     </div>
 
-                    <div class="section-bar flex items-center justify-between">
-                        <span>一、基本資料（依「追蹤週次」自動計算日期並獨立存檔）</span>
-                        <span id="pip04-week-status" class="text-[9.5px] text-amber-300 font-mono">目前檢視：第 1 週</span>
-                    </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
-                        <div><span class="block text-slate-500">個案編號</span><div class="auto-bound-field w-full bind-caseId font-mono"></div></div>
-                        <div><span class="block text-slate-500">員工姓名</span><div class="auto-bound-field w-full bind-empName"></div></div>
-                        <div>
-                            <label class="block font-medium text-slate-600">追蹤週次（獨立存檔）</label>
-                            <select id="pip04-weekSelect" onchange="window.handlePip04WeekChange(this.value)" class="form-input text-[10px] py-0.5 font-bold text-[#B45309]">
-                                <option value="第 1 週">第 1 週</option>
-                                <option value="第 2 週">第 2 週</option>
-                                <option value="第 3 週">第 3 週</option>
-                                <option value="第 4 週">第 4 週</option>
-                                <option value="第 5 週">第 5 週</option>
-                                <option value="第 6 週">第 6 週</option>
-                                <option value="第 7 週">第 7 週</option>
-                                <option value="第 8 週">第 8 週</option>
-                            </select>
-                            <div class="print-full-text"></div>
-                        </div>
-                        <div>
-                            <label class="block font-medium text-slate-600">追蹤日期（連動週次）</label>
-                            <input type="date" id="pip04-trackDate" onchange="window.handlePip04DateChange(this.value)" class="form-input text-[10px] py-0.5 font-semibold">
-                            <div class="print-full-text"></div>
-                        </div>
-                        <div><span class="block text-slate-500">追蹤主管</span><div class="auto-bound-field w-full bind-managerName"></div></div>
-                    </div>
-                    </div>
-
                     <div class="sig-grid-box grid-cols-2 sm:grid-cols-5">
                         <div class="sig-slot" data-sig-id="pip05-host" data-sig-label="主持人簽名"></div>
                         <div class="sig-slot" data-sig-id="pip05-director" data-sig-label="總監簽名"></div>
@@ -2216,128 +2186,128 @@
 
         /* 電子手寫簽名板與時間戳記 */
         let sigCanvas, sigCtx, isDrawing = false, hasDrawn = false;
+        let clockInterval = null;
+        let activeSigSlotId = "";
+        let activeSigLabel = "";
 
-        function initSignatureCanvas() {
-            sigCanvas = document.getElementById("sigCanvas");
-            if (!sigCanvas) return;
-            sigCtx = sigCanvas.getContext("2d");
-
-            function getPos(e) {
-                const rect = sigCanvas.getBoundingClientRect();
-                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                return {
-                    x: (clientX - rect.left) * (sigCanvas.width / rect.width),
-                    y: (clientY - rect.top) * (sigCanvas.height / rect.height)
-                };
-            }
-
-            function startDraw(e) {
-                isDrawing = true;
-                hasDrawn = true;
-                const pos = getPos(e);
-                sigCtx.beginPath();
-                sigCtx.moveTo(pos.x, pos.y);
-                e.preventDefault();
-            }
-
-            function draw(e) {
-                if (!isDrawing) return;
-                const pos = getPos(e);
-                sigCtx.lineTo(pos.x, pos.y);
-                sigCtx.strokeStyle = "#0F172A";
-                sigCtx.lineWidth = 2.6;
-                sigCtx.lineCap = "round";
-                sigCtx.lineJoin = "round";
-                sigCtx.stroke();
-                e.preventDefault();
-            }
-
-            function stopDraw() {
-                isDrawing = false;
-            }
-
-            sigCanvas.addEventListener("mousedown", startDraw);
-            sigCanvas.addEventListener("mousemove", draw);
-            window.addEventListener("mouseup", stopDraw);
-            sigCanvas.addEventListener("touchstart", startDraw, { passive: false });
-            sigCanvas.addEventListener("touchmove", draw, { passive: false });
-            sigCanvas.addEventListener("touchend", stopDraw);
-        }
-
-        function formatTaiwanTime(date) {
-            try {
-                const parts = new Intl.DateTimeFormat("zh-TW", {
-                    timeZone: "Asia/Taipei",
-                    year: "numeric",
-                    month: "2-digit",
-                    day: "2-digit",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    second: "2-digit",
-                    hour12: false
-                }).formatToParts(date);
-                const map = {};
-                parts.forEach((p) => { map[p.type] = p.value; });
-                return `${map.year}-${map.month}-${map.day} ${map.hour}:${map.minute}:${map.second} (CST)`;
-            } catch (_) {
-                const pad = (n) => String(n).padStart(2, "0");
-                return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())} (CST)`;
-            }
-        }
-
-        function updateLiveClock() {
-            const el = document.getElementById("sig-live-clock");
-            if (el) el.textContent = formatTaiwanTime(new Date());
-        }
-
-        window.openSigModal = function (sigId, label) {
-            activeSigSlotId = sigId;
-            activeSigLabel = label;
-            document.getElementById("sigModalTitle").textContent = `電子簽署確認｜${label}`;
-            document.getElementById("sig-modal-error").classList.add("hidden");
-            const empName = document.getElementById("mp-empName").value.trim();
-            const isEmpSlot = label.includes("員工");
-            document.getElementById("sigSignerNameInput").value = isEmpSlot ? empName : currentOperator;
-            document.getElementById("sigModal").classList.remove("hidden");
-
-            if (!sigCtx) initSignatureCanvas();
-            sigCanvas.width = 480;
-            sigCanvas.height = 175;
-            window.clearSigCanvas();
-
-            updateLiveClock();
-            if (clockInterval) clearInterval(clockInterval);
-            clockInterval = setInterval(updateLiveClock, 1000);
+        window.showToast = function (msg) {
+            const box = document.getElementById("toastBox");
+            if (!box) return;
+            box.textContent = msg;
+            box.classList.remove("hidden");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => box.classList.add("hidden"), 3200);
         };
 
-        window.closeSigModal = function () {
-            document.getElementById("sigModal").classList.add("hidden");
-            if (clockInterval) clearInterval(clockInterval);
+        window.togglePasswordVisibility = function () {
+            const inp = document.getElementById("login-password");
+            if (inp) inp.type = inp.type === "password" ? "text" : "password";
         };
 
-        window.clearSigCanvas = function () {
-            if (!sigCtx) return;
-            sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
-            hasDrawn = false;
-        };
-
-        window.confirmSignature = function () {
-            const errEl = document.getElementById("sig-modal-error");
-            if (!hasDrawn) {
-                errEl.textContent = "請先於簽名框內手寫簽名後再確認。";
-                errEl.classList.remove("hidden");
+        window.unlockSystem = function () {
+            const passInput = document.getElementById("login-password");
+            const nameInput = document.getElementById("login-manager-name");
+            const errEl = document.getElementById("login-error");
+            const pass = (passInput?.value || "").trim();
+            if (pass !== DEFAULT_PASS) {
+                if (errEl) errEl.classList.remove("hidden");
                 return;
             }
-            const signerName = document.getElementById("sigSignerNameInput").value.trim() || "未填寫姓名";
-            const now = new Date();
-            const timestamp = formatTaiwanTime(now);
-            const randomHex = Math.random().toString(16).substring(2, 10).toUpperCase();
-            const hash = `BLS-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}-${randomHex}`;
+            if (errEl) errEl.classList.add("hidden");
+            currentOperator = (nameInput?.value || "").trim() || "中清店店長";
+            sessionStorage.setItem("bulaosong_unlocked", "true");
+            sessionStorage.setItem("bulaosong_operator", currentOperator);
 
-            signaturesData[activeSigSlotId] = {
-                image: sigCanvas.toDataURL("image/png"),
-                signerName,
+            document.getElementById("loginScreen").classList.add("hidden");
+            document.getElementById("mainApp").classList.remove("hidden");
+            const opBadge = document.getElementById("current-operator-badge");
+            if (opBadge) opBadge.textContent = currentOperator;
+
+            window.handleMasterProfileChange();
+            window.renderAllSignatureSlots();
+            window.switchTab(currentDocId);
+            window.autoExpandAllTextareas();
+            if (typeof window.fetchAllCloudCases === "function") {
+                window.fetchAllCloudCases();
+            }
+        };
+
+        window.lockSystem = function () {
+            sessionStorage.removeItem("bulaosong_unlocked");
+            const passInput = document.getElementById("login-password");
+            if (passInput) passInput.value = "";
+            document.getElementById("mainApp").classList.add("hidden");
+            document.getElementById("loginScreen").classList.remove("hidden");
+        };
+
+        window.toggleMobileSidebar = function () {
+            const nav = document.getElementById("sidebarNav");
+            if (nav) nav.classList.toggle("-translate-x-full");
+        };
+
+        window.switchTab = function (targetId) {
+            currentDocId = targetId;
+            document.querySelectorAll(".doc-panel").forEach((panel) => {
+                const isTarget = panel.id === targetId;
+                panel.classList.toggle("hidden-panel", !isTarget);
+                if (isTarget) {
+                    panel.classList.remove("hidden");
+                    panel.style.display = "";
+                } else {
+                    panel.classList.add("hidden");
+                    panel.style.display = "none";
+                }
+            });
+
+            document.querySelectorAll(".nav-btn").forEach((btn) => {
+                if (btn.dataset.target === targetId) {
+                    btn.className = "nav-btn active w-full text-left px-3 py-2 rounded-lg text-xs font-bold flex items-start gap-2 transition bg-[#B45309]/10 text-[#92400E] border border-[#B45309]/30";
+                } else {
+                    btn.className = "nav-btn w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-start gap-2 transition text-slate-600 hover:bg-slate-100";
+                }
+            });
+
+            if (window.innerWidth < 1024) {
+                const nav = document.getElementById("sidebarNav");
+                if (nav) nav.classList.add("-translate-x-full");
+            }
+            setTimeout(window.autoExpandAllTextareas, 40);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        window.printCurrentDocument = function () {
+            document.body.classList.remove("print-all-mode");
+            window.autoExpandAllTextareas();
+            updatePrintPageNumbers();
+            window.print();
+        };
+
+        window.printAllDocuments = function () {
+            document.body.classList.add("print-all-mode");
+            document.querySelectorAll(".doc-panel").forEach((panel) => {
+                panel.classList.remove("hidden");
+                panel.style.display = "";
+            });
+            window.autoExpandAllTextareas();
+            updatePrintPageNumbers();
+            setTimeout(() => {
+                window.print();
+                setTimeout(() => {
+                    document.body.classList.remove("print-all-mode");
+                    window.switchTab(currentDocId);
+                }, 250);
+            }, 120);
+        };
+
+        window.autoExpandAllTextareas = function () {
+            document.querySelectorAll("#main-workspace textarea").forEach((ta) => {
+                ta.style.height = "auto";
+                ta.style.height = Math.max(ta.scrollHeight + 2, 34) + "px";
+            });
+            syncPrintTextBlocks();
+        };
+
+        function calcPlusDays(isoDate, days) {
                 timestamp,
                 hash
             };
@@ -2533,6 +2503,21 @@
             if (!dot || !label) return;
             dot.className = isOnline ? "w-2 h-2 rounded-full bg-emerald-400" : "w-2 h-2 rounded-full bg-amber-400";
             label.textContent = text;
+        }
+
+        function readLocalBackupMap() {
+            try {
+                const raw = localStorage.getItem(LOCAL_BACKUP_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function writeLocalBackupMap(mapObj) {
+            try {
+                localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(mapObj));
+            } catch (_) {}
         }
 
         function toFirestoreValue(val) {
