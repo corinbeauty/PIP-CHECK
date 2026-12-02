@@ -155,9 +155,8 @@
         }
 
         body.mode-a4 .a4-sheet {
-            --red-box-h: 297mm;
             width: 210mm;
-            min-height: var(--red-box-h);
+            min-height: 297mm;
             margin: 0 auto 1.25rem auto;
             padding: 8mm 10.5mm 10mm 10.5mm;
             background: #FFFFFF;
@@ -167,35 +166,17 @@
             position: relative;
         }
 
-        /* 每個分頁獨立的 A4 紅色基準框 */
+        /* A4 1頁基準紅框 */
         body.mode-a4 .a4-sheet::after {
             content: "";
             position: absolute;
             top: 0;
             left: 0;
             width: 210mm;
-            height: var(--red-box-h);
-            border: 1.5px dashed rgba(220, 38, 38, 0.65);
+            height: 297mm;
+            border: 1.5px dashed rgba(220, 38, 38, 0.45);
             pointer-events: none;
             z-index: 10;
-        }
-
-        /* 超出本頁紅框後自動推擠至下一頁的視覺與列印換頁標記 */
-        .overflow-next-page-banner {
-            margin-top: 10px;
-            margin-bottom: 8px;
-            padding: 4px 8px;
-            border-top: 2px dashed #DC2626;
-            border-bottom: 1px solid #CBD5E1;
-            background-color: #FEF2F2;
-            color: #991B1B;
-            font-size: 10px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            page-break-before: always;
-            break-before: page;
         }
 
         /* 簽名欄位左右併排網格 */
@@ -237,8 +218,7 @@
             #master-profile-bar,
             #libraryDrawer,
             #sigModal,
-            #toastBox,
-            .page-redbox-bar {
+            #toastBox {
                 display: none !important;
             }
 
@@ -281,15 +261,9 @@
                 display: block !important;
             }
 
-            .overflow-next-page-banner {
-                background: transparent !important;
-                border-top: none !important;
-                border-bottom: 1px solid #334155 !important;
-                color: #334155 !important;
-                padding: 2px 0 !important;
-                margin: 0 0 6px 0 !important;
-                page-break-before: always !important;
-                break-before: page !important;
+            .section-bar {
+                break-after: avoid;
+                page-break-after: avoid;
             }
 
             .official-table {
@@ -308,6 +282,17 @@
                 border: none !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .official-table th,
+            .official-table td {
+                display: table-cell !important;
+                border: 1px solid #334155 !important;
+                padding: 2.5px 4px !important;
+                font-size: 9pt !important;
+                vertical-align: top !important;
                 break-inside: avoid;
                 page-break-inside: avoid;
             }
@@ -601,18 +586,6 @@
 
                 <!-- ==================== PIP-01 員工績效改善計畫正式啟動通知書 ==================== -->
                 <section id="pip-01" class="doc-panel a4-sheet space-y-1.5" data-page-no="1">
-                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
-                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-01', this.value)" class="w-36 accent-rose-600 cursor-pointer">
-                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
-                            <button type="button" onclick="window.resetSheetRedBox('pip-01')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
-                        </div>
-                    </div>
-
                     <div class="border-b-2 border-slate-900 pb-2 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -725,18 +698,6 @@
 
                 <!-- ==================== PIP-02 歷史缺失與客觀事實紀錄表 ==================== -->
                 <section id="pip-02" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="2">
-                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
-                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-02', this.value)" class="w-36 accent-rose-600 cursor-pointer">
-                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
-                            <button type="button" onclick="window.resetSheetRedBox('pip-02')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
-                        </div>
-                    </div>
-
                     <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -915,18 +876,6 @@
 
                 <!-- ==================== PIP-03 正式績效改善計畫書 ==================== -->
                 <section id="pip-03" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="3">
-                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
-                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-03', this.value)" class="w-36 accent-rose-600 cursor-pointer">
-                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
-                            <button type="button" onclick="window.resetSheetRedBox('pip-03')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
-                        </div>
-                    </div>
-
                     <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -1081,18 +1030,6 @@
 
                 <!-- ==================== PIP-04 每週績效改善追蹤紀錄表 ==================== -->
                 <section id="pip-04" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="4">
-                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
-                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-04', this.value)" class="w-36 accent-rose-600 cursor-pointer">
-                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
-                            <button type="button" onclick="window.resetSheetRedBox('pip-04')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
-                        </div>
-                    </div>
-
                     <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -1206,18 +1143,6 @@
 
                 <!-- ==================== PIP-05 員工面談與陳述紀錄表 ==================== -->
                 <section id="pip-05" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="5">
-                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
-                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-05', this.value)" class="w-36 accent-rose-600 cursor-pointer">
-                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
-                            <button type="button" onclick="window.resetSheetRedBox('pip-05')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
-                        </div>
-                    </div>
-
                     <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -1311,18 +1236,6 @@
 
                 <!-- ==================== PIP-06 階段性績效改善評估表 ==================== -->
                 <section id="pip-06" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="6">
-                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
-                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-06', this.value)" class="w-36 accent-rose-600 cursor-pointer">
-                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
-                            <button type="button" onclick="window.resetSheetRedBox('pip-06')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
-                        </div>
-                    </div>
-
                     <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -1437,18 +1350,6 @@
 
                 <!-- ==================== PIP-07 跨店調動及其他職務適任性評估表 ==================== -->
                 <section id="pip-07" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="7">
-                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
-                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-07', this.value)" class="w-36 accent-rose-600 cursor-pointer">
-                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
-                            <button type="button" onclick="window.resetSheetRedBox('pip-07')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
-                        </div>
-                    </div>
-
                     <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -1553,18 +1454,6 @@
 
                 <!-- ==================== PIP-08 PIP結案暨人事處置審查表 ==================== -->
                 <section id="pip-08" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="8">
-                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
-                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-08', this.value)" class="w-36 accent-rose-600 cursor-pointer">
-                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
-                            <button type="button" onclick="window.resetSheetRedBox('pip-08')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
-                        </div>
-                    </div>
-
                     <div class="border-b-2 border-slate-900 pb-1 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -1706,20 +1595,14 @@
                         <div class="sig-slot" data-sig-id="pip08-hr" data-sig-label="人資審核"></div>
                     </div>
 
+                    <div class="print-page-footer hidden items-center justify-between pt-1 border-t border-slate-300 text-[9px] text-slate-600">
+                        <span>機密等級：限店長、總監、督導、人資長｜嚴禁翻攝</span>
+                        <span class="doc-page-indicator font-mono font-bold">第 8 頁</span>
+                    </div>
+                </section>
+
                 <!-- ==================== 附錄 A / B / C ==================== -->
                 <section id="appendix" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="9">
-                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
-                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('appendix', this.value)" class="w-36 accent-rose-600 cursor-pointer">
-                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
-                            <button type="button" onclick="window.resetSheetRedBox('appendix')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
-                        </div>
-                    </div>
-
                     <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -1799,18 +1682,6 @@
                 <!-- ==================== 附錄 D｜時間與行為追蹤紀錄清單（獨立滿版 A4 頁面） ==================== -->
                 <section id="appendix-d" class="doc-panel hidden-panel hidden a4-sheet flex flex-col justify-between" data-page-no="10">
                     <div class="space-y-1.5">
-                        <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <div class="flex items-center gap-2">
-                                <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
-                                <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('appendix-d', this.value)" class="w-36 accent-rose-600 cursor-pointer">
-                                <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 滿版 A4 獨立框線（列印自動隱藏提示字）</span>
-                                <button type="button" onclick="window.resetSheetRedBox('appendix-d')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
-                            </div>
-                        </div>
-
                         <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                             <div>
                                 <div class="flex items-center gap-2 flex-wrap">
@@ -1943,7 +1814,6 @@
         let currentDocId = "pip-01";
         let currentOperator = "中清店店長";
         let signaturesData = {};
-        let sheetRedBoxHeights = {};
         let activeSigSlotId = "";
         let activeSigLabel = "";
         let clockInterval = null;
@@ -2011,110 +1881,6 @@
             setTimeout(window.autoExpandAllTextareas, 40);
         };
 
-        /* ==================== 各分頁獨立調整紅框高度與自動推擠溢出內容至下一頁 ==================== */
-        window.setSheetRedBoxHeight = function (sheetId, mmValue) {
-            const sheet = document.getElementById(sheetId);
-            if (!sheet) return;
-            const mm = Number(mmValue) || 297;
-            sheetRedBoxHeights[sheetId] = mm;
-            sheet.style.setProperty("--red-box-h", `${mm}mm`);
-            const valLabel = sheet.querySelector(".redbox-val");
-            if (valLabel) valLabel.textContent = `${mm}mm`;
-            const slider = sheet.querySelector(".page-redbox-bar input[type='range']");
-            if (slider) slider.value = mm;
-            window.evaluateSheetOverflow(sheet);
-        };
-
-        window.resetSheetRedBox = function (sheetId) {
-            window.setSheetRedBoxHeight(sheetId, 297);
-        };
-
-        window.evaluateSheetOverflow = function (sheet) {
-            if (!sheet || sheet.classList.contains("hidden")) return;
-
-            // 先清除舊的動態分頁標記與分拆表
-            sheet.querySelectorAll(".overflow-next-page-banner").forEach((el) => el.remove());
-
-            const mm = sheetRedBoxHeights[sheet.id] || 297;
-            // 1mm 約等於 3.7795px，預留上下邊距空間
-            const maxPx = mm * 3.7795;
-            const sheetRect = sheet.getBoundingClientRect();
-            const boundaryY = sheetRect.top + maxPx;
-
-            const statusEl = sheet.querySelector(".overflow-status");
-            let overflowCount = 0;
-            let pageIndex = 2;
-
-            // 檢查該分頁內所有直接子區塊（排除控制列與頁尾）
-            const children = Array.from(sheet.children).filter(
-                (el) => !el.classList.contains("page-redbox-bar") && !el.classList.contains("print-page-footer")
-            );
-
-            for (const child of children) {
-                const rect = child.getBoundingClientRect();
-                // 若為表格且跨過紅框底線，逐列檢查是哪一列開始超出紅框
-                if (child.tagName === "TABLE" && rect.top < boundaryY && rect.bottom > boundaryY) {
-                    const rows = Array.from(child.querySelectorAll("tbody tr"));
-                    for (const row of rows) {
-                        const rRect = row.getBoundingClientRect();
-                        if (rRect.bottom > boundaryY) {
-                            // 將超出紅框的表格列搬移至該表下方的「續下頁表格」中，避免文字被切斷
-                            let nextTable = child.nextElementSibling;
-                            if (!nextTable || !nextTable.classList.contains("overflow-cont-table")) {
-                                const banner = document.createElement("div");
-                                banner.className = "overflow-next-page-banner";
-                                banner.innerHTML = `<span>⬇ （列印時自動換頁）</span><span>續下頁（第 ${pageIndex} 頁）</span>`;
-                                child.after(banner);
-
-                                nextTable = document.createElement("table");
-                                nextTable.className = child.className + " overflow-cont-table";
-                                const origThead = child.querySelector("thead");
-                                if (origThead) nextTable.appendChild(origThead.cloneNode(true));
-                                const newTbody = document.createElement("tbody");
-                                nextTable.appendChild(newTbody);
-                                banner.after(nextTable);
-                                pageIndex++;
-                            }
-                            nextTable.querySelector("tbody").appendChild(row);
-                            overflowCount++;
-                        }
-                    }
-                } else if (rect.bottom > boundaryY && overflowCount === 0) {
-                    // 整塊區塊（例如簽核區、附錄區塊）超出紅框底線時，在前方插入強制換頁線移至下一頁
-                    const banner = document.createElement("div");
-                    banner.className = "overflow-next-page-banner";
-                    banner.innerHTML = `<span>⬇ （列印時自動換頁）</span><span>續下頁（第 ${pageIndex} 頁）</span>`;
-                    child.before(banner);
-                    overflowCount++;
-                    pageIndex++;
-                }
-            }
-
-            if (statusEl) {
-                if (overflowCount > 0) {
-                    statusEl.textContent = `⚠ 已自動將超出紅框的內容移至第 2 頁`;
-                    statusEl.className = "overflow-status text-[11px] font-bold text-rose-700";
-                } else {
-                    statusEl.textContent = `✓ 目前內容於 1 頁紅框內`;
-                    statusEl.className = "overflow-status text-[11px] font-bold text-emerald-700";
-                }
-            }
-        };
-
-        function mergeOverflowTablesBack(sheet) {
-            if (!sheet) return;
-            sheet.querySelectorAll(".overflow-cont-table").forEach((contTable) => {
-                const prevBanner = contTable.previousElementSibling;
-                const origTable = prevBanner ? prevBanner.previousElementSibling : null;
-                if (origTable && origTable.tagName === "TABLE") {
-                    const origTbody = origTable.querySelector("tbody");
-                    contTable.querySelectorAll("tbody tr").forEach((r) => origTbody.appendChild(r));
-                }
-                contTable.remove();
-            });
-            sheet.querySelectorAll(".overflow-next-page-banner").forEach((b) => b.remove());
-        }
-
         window.switchTab = function (targetId) {
             currentDocId = targetId;
             document.querySelectorAll(".doc-panel").forEach((panel) => {
@@ -2160,24 +1926,12 @@
         };
 
         window.autoExpandAllTextareas = function () {
-            document.querySelectorAll(".doc-panel").forEach((sheet) => {
-                if (!sheet.classList.contains("hidden")) {
-                    mergeOverflowTablesBack(sheet);
-                }
-            });
-
             document.querySelectorAll("#main-workspace textarea").forEach((ta) => {
                 ta.style.height = "auto";
                 const minH = ta.classList.contains("evidence-narrative") ? 46 : 30;
                 ta.style.height = Math.max(minH, ta.scrollHeight + 2) + "px";
             });
             syncPrintTextBlocks();
-
-            document.querySelectorAll(".doc-panel").forEach((sheet) => {
-                if (!sheet.classList.contains("hidden")) {
-                    window.evaluateSheetOverflow(sheet);
-                }
-            });
         };
 
         function syncPrintTextBlocks() {
@@ -2269,8 +2023,6 @@
         };
 
         window.addEventRow = function () {
-            const sheet = document.getElementById("pip-02");
-            mergeOverflowTablesBack(sheet);
             const tbody = document.querySelector("#pip02-events-table tbody");
             if (!tbody) return;
             const code = "E" + String(tbody.rows.length + 1).padStart(3, "0");
@@ -2312,8 +2064,6 @@
         };
 
         window.addInterviewRow = function () {
-            const sheet = document.getElementById("pip-02");
-            mergeOverflowTablesBack(sheet);
             const tbody = document.querySelector("#pip02-interview-table tbody");
             if (!tbody) return;
             const tr = document.createElement("tr");
@@ -2329,8 +2079,6 @@
         };
 
         window.addRoleEvalRow = function () {
-            const sheet = document.getElementById("pip-07");
-            mergeOverflowTablesBack(sheet);
             const tbody = document.querySelector("#pip07-roles-table tbody");
             if (!tbody) return;
             const tr = document.createElement("tr");
@@ -2347,8 +2095,6 @@
 
         /* 附錄 D：動態新增時間與行為追蹤紀錄列 */
         window.addAppendixBehaviorRow = function () {
-            const sheet = document.getElementById("appendix-d");
-            mergeOverflowTablesBack(sheet);
             const tbody = document.querySelector("#appendix-behavior-table tbody");
             if (!tbody) return;
             const code = "B" + String(tbody.rows.length + 1).padStart(2, "0");
@@ -2832,7 +2578,6 @@
 
             const fields = [];
             document.querySelectorAll("#main-workspace input, #main-workspace textarea, #main-workspace select").forEach((el, idx) => {
-                if (el.closest(".page-redbox-bar")) return;
                 if (el.type === "checkbox" || el.type === "radio") {
                     fields.push({ idx, checked: el.checked });
                 } else {
@@ -2844,7 +2589,6 @@
                 profile,
                 fields,
                 signaturesData,
-                sheetRedBoxHeights,
                 ytUrl: document.getElementById("yt-url-input")?.value || "",
                 updatedBy: currentOperator,
                 updatedAtTw: getTaiwanUploadTimestamp()
@@ -2865,26 +2609,18 @@
             }
 
             document.querySelectorAll("#main-workspace input, #main-workspace textarea, #main-workspace select").forEach((el) => {
-                if (el.closest(".page-redbox-bar")) return;
                 if (el.type === "checkbox" || el.type === "radio") el.checked = false;
                 else if (el.tagName === "SELECT") el.selectedIndex = 0;
                 else if (el.id !== "yt-location" && el.id !== "yt-permission") el.value = "";
             });
 
             if (Array.isArray(data.fields)) {
-                const allFields = Array.from(document.querySelectorAll("#main-workspace input, #main-workspace textarea, #main-workspace select"))
-                    .filter((el) => !el.closest(".page-redbox-bar"));
+                const allFields = Array.from(document.querySelectorAll("#main-workspace input, #main-workspace textarea, #main-workspace select"));
                 data.fields.forEach((item) => {
                     const el = allFields[item.idx];
                     if (!el) return;
                     if (el.type === "checkbox" || el.type === "radio") el.checked = Boolean(item.checked);
                     else el.value = item.value ?? "";
-                });
-            }
-
-            if (data.sheetRedBoxHeights && typeof data.sheetRedBoxHeights === "object") {
-                Object.keys(data.sheetRedBoxHeights).forEach((sid) => {
-                    window.setSheetRedBoxHeight(sid, data.sheetRedBoxHeights[sid]);
                 });
             }
 
@@ -3078,7 +2814,6 @@
                 },
                 fields: [],
                 signaturesData: {},
-                sheetRedBoxHeights: {},
                 ytUrl: ""
             });
             window.showToast(`已建立全新空白員工獨立檔案（編號：${newId}）。`);
