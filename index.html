@@ -968,19 +968,46 @@
                     </table>
 
                     <div class="section-bar">四、改善衡量標準（不得在改善期間任意更改標準，若因職務或營運情況必須調整，應書面說明並通知員工）</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[10px]">
-                        <div><label class="block font-semibold text-slate-700">改善前基準</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">預期達成標準</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">觀察及計算方式</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">評估期間</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div class="sm:col-span-2"><label class="block font-semibold text-slate-700">特殊情況及不可歸責因素</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <thead>
+                            <tr>
+                                <th style="width:33%">改善前基準</th>
+                                <th style="width:33%">預期達成標準</th>
+                                <th style="width:34%">觀察及計算方式</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="改善前基準"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                                <td data-label="預期達成標準"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                                <td data-label="觀察及計算方式"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            </tr>
+                            <tr>
+                                <th>評估期間</th>
+                                <th colspan="2">特殊情況及不可歸責因素</th>
+                            </tr>
+                            <tr>
+                                <td data-label="評估期間"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                                <td colspan="2" data-label="特殊情況及不可歸責因素"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
 
                     <div class="section-bar">五、改善計畫確認</div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[10px]">
-                        <div><label class="block font-semibold text-slate-700">主管說明</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">員工意見</label><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <thead>
+                            <tr>
+                                <th style="width:50%">主管說明</th>
+                                <th style="width:50%">員工意見</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="主管說明"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                                <td data-label="員工意見"><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
 
                     <div class="sig-grid-box grid-cols-2 sm:grid-cols-5">
                         <div class="sig-slot" data-sig-id="pip03-employee" data-sig-label="員工簽名"></div>
@@ -1176,12 +1203,33 @@
                     </div>
 
                     <div class="section-bar flex items-center justify-between">
-                        <span>五、面談確認</span>
-                        <div class="flex items-center gap-1.5 text-[10px]">
-                            <span>日期：</span>
-                            <input type="date" class="form-input text-[10px] py-0 w-32 bg-white text-slate-900">
-                            <div class="print-full-text text-white"></div>
+                        <span>一、基本資料（依「追蹤週次」自動計算日期並獨立存檔）</span>
+                        <span id="pip04-week-status" class="text-[9.5px] text-amber-300 font-mono">目前檢視：第 1 週</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
+                        <div><span class="block text-slate-500">個案編號</span><div class="auto-bound-field w-full bind-caseId font-mono"></div></div>
+                        <div><span class="block text-slate-500">員工姓名</span><div class="auto-bound-field w-full bind-empName"></div></div>
+                        <div>
+                            <label class="block font-medium text-slate-600">追蹤週次（獨立存檔）</label>
+                            <select id="pip04-weekSelect" onchange="window.handlePip04WeekChange(this.value)" class="form-input text-[10px] py-0.5 font-bold text-[#B45309]">
+                                <option value="第 1 週">第 1 週</option>
+                                <option value="第 2 週">第 2 週</option>
+                                <option value="第 3 週">第 3 週</option>
+                                <option value="第 4 週">第 4 週</option>
+                                <option value="第 5 週">第 5 週</option>
+                                <option value="第 6 週">第 6 週</option>
+                                <option value="第 7 週">第 7 週</option>
+                                <option value="第 8 週">第 8 週</option>
+                            </select>
+                            <div class="print-full-text"></div>
                         </div>
+                        <div>
+                            <label class="block font-medium text-slate-600">追蹤日期（連動週次）</label>
+                            <input type="date" id="pip04-trackDate" onchange="window.handlePip04DateChange(this.value)" class="form-input text-[10px] py-0.5 font-semibold">
+                            <div class="print-full-text"></div>
+                        </div>
+                        <div><span class="block text-slate-500">追蹤主管</span><div class="auto-bound-field w-full bind-managerName"></div></div>
+                    </div>
                     </div>
 
                     <div class="sig-grid-box grid-cols-2 sm:grid-cols-5">
@@ -1782,127 +1830,173 @@
         let currentDocId = "pip-01";
         let currentOperator = "中清店店長";
         let signaturesData = {};
+        let pip04WeeklyStore = {};
+        let currentPip04Week = "第 1 週";
         let activeSigSlotId = "";
         let activeSigLabel = "";
-        let clockInterval = null;
-        let toastTimer = null;
+        function calcPlusDays(isoDate, days) {
+            if (!isoDate) return "";
+            const d = new Date(isoDate);
+            if (isNaN(d.getTime())) return "";
+            d.setDate(d.getDate() + days);
+            return d.toISOString().split("T")[0];
+        }
 
-        window.showToast = function (msg) {
-            const box = document.getElementById("toastBox");
-            if (!box) return;
-            box.textContent = msg;
-            box.classList.remove("hidden");
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => box.classList.add("hidden"), 3200);
-        };
+        function calcPlus30Days(isoDate) {
+            return calcPlusDays(isoDate, 30);
+        }
 
-        window.togglePasswordVisibility = function () {
-            const input = document.getElementById("login-password");
-            if (!input) return;
-            input.type = input.type === "password" ? "text" : "password";
-        };
+        function getWeekIndexFromLabel(weekLabel) {
+            const match = String(weekLabel || "").match(/(\d+)/);
+            return match ? Math.max(1, parseInt(match[1], 10)) : 1;
+        }
 
-        window.lockSystem = function () {
-            sessionStorage.removeItem("bulaosong_unlocked");
-            const pwd = document.getElementById("login-password");
-            if (pwd) pwd.value = "";
-            document.getElementById("mainApp").classList.add("hidden");
-            document.getElementById("loginScreen").classList.remove("hidden");
-        };
+        function syncPip04DateWithWeek(weekLabel, forceOverrideDate = false) {
+            const startDate = document.getElementById("mp-startDate")?.value;
+            const trackDateInput = document.getElementById("pip04-trackDate");
+            if (!startDate || !trackDateInput) return;
+            const weekIdx = getWeekIndexFromLabel(weekLabel);
+            const targetDate = calcPlusDays(startDate, weekIdx * 7);
+            if (forceOverrideDate || !trackDateInput.value) {
+                trackDateInput.value = targetDate;
+            }
+            const statusBadge = document.getElementById("pip04-week-status");
+            if (statusBadge) {
+                statusBadge.textContent = `目前檢視：${weekLabel}（${trackDateInput.value || targetDate}）`;
+            }
+        }
 
-        window.unlockSystem = function () {
-            const pwdInput = document.getElementById("login-password").value.trim();
-            const nameInput = document.getElementById("login-manager-name").value.trim() || "中清店店長";
-            const errorBox = document.getElementById("login-error");
+        function captureCurrentPip04Snapshot() {
+            const panel = document.getElementById("pip-04");
+            if (!panel) return null;
+            const inputs = [];
+            panel.querySelectorAll("input, textarea, select").forEach((el, idx) => {
+                if (el.id === "pip04-weekSelect") return;
+                if (el.type === "checkbox" || el.type === "radio") {
+                    inputs.push({ idx, checked: el.checked });
+                } else {
+                    inputs.push({ idx, value: el.value });
+                }
+            });
+            const weekSigs = {};
+            ["pip04-manager", "pip04-director", "pip04-supervisor", "pip04-hr", "pip04-employee"].forEach((sid) => {
+                if (signaturesData[sid]) weekSigs[sid] = signaturesData[sid];
+            });
+            return {
+                week: currentPip04Week,
+                trackDate: document.getElementById("pip04-trackDate")?.value || "",
+                inputs,
+                signatures: weekSigs
+            };
+        }
 
-            if (pwdInput !== DEFAULT_PASS) {
-                errorBox.classList.remove("hidden");
-                return;
+        function restorePip04Snapshot(weekLabel) {
+            const panel = document.getElementById("pip-04");
+            if (!panel) return;
+            const saved = pip04WeeklyStore[weekLabel];
+
+            panel.querySelectorAll("input, textarea, select").forEach((el) => {
+                if (el.id === "pip04-weekSelect") return;
+                if (el.type === "checkbox" || el.type === "radio") el.checked = false;
+                else if (el.tagName === "SELECT") el.selectedIndex = 0;
+                else el.value = "";
+            });
+
+            ["pip04-manager", "pip04-director", "pip04-supervisor", "pip04-hr", "pip04-employee"].forEach((sid) => {
+                delete signaturesData[sid];
+            });
+
+            if (saved) {
+                const allEls = Array.from(panel.querySelectorAll("input, textarea, select"));
+                (saved.inputs || []).forEach((item) => {
+                    const el = allEls[item.idx];
+                    if (!el || el.id === "pip04-weekSelect") return;
+                    if (el.type === "checkbox" || el.type === "radio") el.checked = Boolean(item.checked);
+                    else el.value = item.value ?? "";
+                });
+                if (saved.trackDate) {
+                    document.getElementById("pip04-trackDate").value = saved.trackDate;
+                } else {
+                    syncPip04DateWithWeek(weekLabel, true);
+                }
+                if (saved.signatures) {
+                    Object.assign(signaturesData, saved.signatures);
+                }
+            } else {
+                syncPip04DateWithWeek(weekLabel, true);
             }
 
-            errorBox.classList.add("hidden");
-            currentOperator = nameInput;
-            sessionStorage.setItem("bulaosong_unlocked", "true");
-            sessionStorage.setItem("bulaosong_operator", currentOperator);
-
-            document.getElementById("loginScreen").classList.add("hidden");
-            document.getElementById("mainApp").classList.remove("hidden");
-            document.getElementById("current-operator-badge").textContent = currentOperator;
-            document.getElementById("mp-managerName").value = currentOperator;
-
-            window.handleMasterProfileChange();
             window.renderAllSignatureSlots();
-            window.switchTab(currentDocId);
             window.autoExpandAllTextareas();
-            if (typeof window.fetchAllCloudCases === "function") {
-                window.fetchAllCloudCases();
+            const statusBadge = document.getElementById("pip04-week-status");
+            if (statusBadge) {
+                const dt = document.getElementById("pip04-trackDate")?.value || "";
+                statusBadge.textContent = `目前檢視：${weekLabel}${dt ? `（${dt}）` : ""}`;
             }
-            window.showToast(`歡迎登入，${currentOperator}。`);
-        };
+        }
 
-        window.toggleMobileSidebar = function () {
-            document.getElementById("sidebarNav").classList.toggle("-translate-x-full");
-        };
-
-        window.switchTab = function (targetId) {
-            currentDocId = targetId;
-            document.querySelectorAll(".doc-panel").forEach((panel) => {
-                const isTarget = panel.id === targetId;
-                panel.classList.toggle("hidden-panel", !isTarget);
-                if (isTarget) {
-                    panel.classList.remove("hidden");
-                    panel.style.display = "";
-                } else {
-                    panel.classList.add("hidden");
-                    panel.style.display = "none";
-                }
-            });
-
-            document.querySelectorAll(".nav-btn").forEach((btn) => {
-                if (btn.dataset.target === targetId) {
-                    btn.className = "nav-btn active w-full text-left px-3 py-2 rounded-lg text-xs font-bold flex items-start gap-2 transition bg-[#B45309]/10 text-[#92400E] border border-[#B45309]/30";
-                } else {
-                    btn.className = "nav-btn w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-start gap-2 transition text-slate-600 hover:bg-slate-100";
-                }
-            });
-
-            if (window.innerWidth < 1024) {
-                document.getElementById("sidebarNav").classList.add("-translate-x-full");
+        window.handlePip04WeekChange = async function (newWeek) {
+            if (!newWeek) return;
+            pip04WeeklyStore[currentPip04Week] = captureCurrentPip04Snapshot();
+            if (typeof window.savePip04WeekStandalone === "function") {
+                await window.savePip04WeekStandalone(currentPip04Week, pip04WeeklyStore[currentPip04Week], false);
             }
-            setTimeout(window.autoExpandAllTextareas, 40);
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            currentPip04Week = newWeek;
+            restorePip04Snapshot(newWeek);
+            window.showToast(`已切換至「${newWeek}」獨立追蹤紀錄表（日期已連動更新）。`);
         };
 
-        window.printCurrentDocument = function () {
-            document.body.classList.remove("print-all-mode");
-            window.autoExpandAllTextareas();
-            updatePrintPageNumbers();
-            window.print();
+        window.handlePip04DateChange = function (newDate) {
+            const statusBadge = document.getElementById("pip04-week-status");
+            if (statusBadge) {
+                statusBadge.textContent = `目前檢視：${currentPip04Week}${newDate ? `（${newDate}）` : ""}`;
+            }
+            pip04WeeklyStore[currentPip04Week] = captureCurrentPip04Snapshot();
+            syncPrintTextBlocks();
         };
 
-        window.printAllDocuments = function () {
-            document.body.classList.add("print-all-mode");
-            document.querySelectorAll(".doc-panel").forEach((panel) => {
-                panel.classList.remove("hidden");
-                panel.style.display = "";
-            });
-            window.autoExpandAllTextareas();
-            updatePrintPageNumbers();
-            setTimeout(() => {
-                window.print();
-                setTimeout(() => {
-                    document.body.classList.remove("print-all-mode");
-                    window.switchTab(currentDocId);
-                }, 250);
-            }, 120);
+        window.handleNotifyDateChange = function (newDate) {
+            if (!newDate) return;
+            const masterStartInput = document.getElementById("mp-startDate");
+            if (masterStartInput) masterStartInput.value = newDate;
+
+            const endDate = calcPlus30Days(newDate);
+            const rocStartDate = toRocDateString(newDate);
+            document.querySelectorAll(".bind-startDate").forEach((el) => (el.textContent = newDate));
+            document.querySelectorAll(".bind-rocStartDate").forEach((el) => (el.textContent = rocStartDate));
+            document.querySelectorAll(".bind-endDate").forEach((el) => (el.textContent = endDate || "—"));
+            syncPip04DateWithWeek(currentPip04Week, true);
+            syncPrintTextBlocks();
         };
 
-        window.autoExpandAllTextareas = function () {
-            document.querySelectorAll("#main-workspace textarea").forEach((ta) => {
-                ta.style.height = "auto";
-                const minH = ta.classList.contains("evidence-narrative") ? 46 : 30;
-                ta.style.height = Math.max(minH, ta.scrollHeight + 2) + "px";
-            });
+        window.handleMasterProfileChange = function () {
+            const caseId = document.getElementById("mp-caseId").value.trim() || "PIP-2026-001";
+            const empName = document.getElementById("mp-empName").value.trim();
+            const empId = document.getElementById("mp-empId").value.trim();
+            const store = document.getElementById("mp-store").value.trim() || "不老松中清店";
+            const role = document.getElementById("mp-role").value;
+            const hireDate = document.getElementById("mp-hireDate").value;
+            const managerName = document.getElementById("mp-managerName").value.trim();
+            const startDate = document.getElementById("mp-startDate").value;
+            const endDate = calcPlus30Days(startDate);
+            const rocStartDate = toRocDateString(startDate);
+
+            document.querySelectorAll(".bind-caseId").forEach((el) => (el.textContent = caseId));
+            document.querySelectorAll(".bind-empName").forEach((el) => (el.textContent = empName || "—"));
+            document.querySelectorAll(".bind-empId").forEach((el) => (el.textContent = empId || "—"));
+            document.querySelectorAll(".bind-store").forEach((el) => (el.textContent = store));
+            document.querySelectorAll(".bind-role").forEach((el) => (el.textContent = role));
+            document.querySelectorAll(".bind-hireDate").forEach((el) => (el.textContent = hireDate || "—"));
+            document.querySelectorAll(".bind-managerName").forEach((el) => (el.textContent = managerName || "—"));
+            document.querySelectorAll(".bind-startDate").forEach((el) => (el.textContent = startDate || "—"));
+            document.querySelectorAll(".bind-rocStartDate").forEach((el) => (el.textContent = rocStartDate));
+            document.querySelectorAll(".bind-endDate").forEach((el) => (el.textContent = endDate || "—"));
+
+            const notifyInput = document.getElementById("pip01-notifyDate");
+            if (notifyInput && startDate) {
+                notifyInput.value = startDate;
+            }
+            syncPip04DateWithWeek(currentPip04Week, false);
             syncPrintTextBlocks();
         };
 
@@ -2538,6 +2632,7 @@
         }
 
         function serializeCurrentCase() {
+            pip04WeeklyStore[currentPip04Week] = captureCurrentPip04Snapshot();
             const profile = {
                 caseId: document.getElementById("mp-caseId").value.trim() || "PIP-2026-001",
                 empName: document.getElementById("mp-empName").value.trim(),
@@ -2562,6 +2657,8 @@
                 profile,
                 fields,
                 signaturesData,
+                pip04WeeklyStore,
+                currentPip04Week,
                 ytUrl: document.getElementById("yt-url-input")?.value || "",
                 updatedBy: currentOperator,
                 updatedAtTw: getTaiwanUploadTimestamp()
@@ -2598,7 +2695,17 @@
             }
 
             signaturesData = data.signaturesData && typeof data.signaturesData === "object" ? data.signaturesData : {};
-            window.renderAllSignatureSlots();
+            pip04WeeklyStore = data.pip04WeeklyStore && typeof data.pip04WeeklyStore === "object" ? data.pip04WeeklyStore : {};
+            currentPip04Week = data.currentPip04Week || "第 1 週";
+            const weekSel = document.getElementById("pip04-weekSelect");
+            if (weekSel) weekSel.value = currentPip04Week;
+
+            if (pip04WeeklyStore[currentPip04Week]) {
+                restorePip04Snapshot(currentPip04Week);
+            } else {
+                syncPip04DateWithWeek(currentPip04Week, true);
+                window.renderAllSignatureSlots();
+            }
 
             if (data.ytUrl) {
                 document.getElementById("yt-url-input").value = data.ytUrl;
@@ -2610,20 +2717,50 @@
             window.handleMasterProfileChange();
             window.autoExpandAllTextareas();
         }
+        window.savePip04WeekStandalone = async function (weekLabel, weekSnapshot, notify = false) {
+            if (!weekLabel || !weekSnapshot) return;
+            const baseCaseId = (document.getElementById("mp-caseId").value.trim() || "PIP-2026-001").replace(/[\/\\#?]/g, "_");
+            const weekNum = getWeekIndexFromLabel(weekLabel);
+            const weekDocId = `${baseCaseId}_W${weekNum}`;
+            const weekRecord = {
+                docType: "PIP-04-WEEKLY",
+                parentCaseId: baseCaseId,
+                weekLabel,
+                weekNum,
+                trackDate: weekSnapshot.trackDate || "",
+                profile: {
+                    caseId: weekDocId,
+                    empName: document.getElementById("mp-empName").value.trim(),
+                    empId: document.getElementById("mp-empId").value.trim(),
+                    store: document.getElementById("mp-store").value.trim(),
+                    role: document.getElementById("mp-role").value,
+                    hireDate: document.getElementById("mp-hireDate").value,
+                    managerName: document.getElementById("mp-managerName").value.trim(),
+                    startDate: weekSnapshot.trackDate || document.getElementById("mp-startDate").value
+                },
+                weekSnapshot,
+                updatedBy: currentOperator,
+                updatedAtTw: getTaiwanUploadTimestamp()
+            };
 
-        function readLocalBackupMap() {
-            try {
-                return JSON.parse(localStorage.getItem(LOCAL_BACKUP_KEY) || "{}");
-            } catch (_) {
-                return {};
+            const localMap = readLocalBackupMap();
+            localMap[weekDocId] = weekRecord;
+            writeLocalBackupMap(localMap);
+
+            try { await authReadyPromise; } catch (_) {}
+            if (db) {
+                try {
+                    await setDoc(doc(db, COLLECTION_PATH, weekDocId), weekRecord, { merge: true });
+                    return true;
+                } catch (_) {}
             }
-        }
-
-        function writeLocalBackupMap(mapObj) {
             try {
-                localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(mapObj));
-            } catch (_) {}
-        }
+                await restSetDoc(weekDocId, weekRecord);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        };
 
         window.saveCurrentCaseToCloud = async function (notify = true) {
             const payload = serializeCurrentCase();
@@ -2632,6 +2769,9 @@
             const localMap = readLocalBackupMap();
             localMap[docId] = payload;
             writeLocalBackupMap(localMap);
+
+            // 同步將目前 PIP-04 追蹤週次獨立存檔
+            await window.savePip04WeekStandalone(currentPip04Week, pip04WeeklyStore[currentPip04Week], false);
 
             let cloudSaved = false;
             try { await authReadyPromise; } catch (_) {}
@@ -2763,6 +2903,37 @@
             }
 
             if (caseData) {
+                if (caseData.docType === "PIP-04-WEEKLY" && caseData.parentCaseId) {
+                    const parentId = caseData.parentCaseId;
+                    let parentData = null;
+                    if (db) {
+                        try {
+                            const pSnap = await getDoc(doc(db, COLLECTION_PATH, parentId));
+                            if (pSnap.exists()) parentData = pSnap.data();
+                        } catch (_) {}
+                    }
+                    if (!parentData) {
+                        try { parentData = await restGetDoc(parentId); } catch (_) {}
+                    }
+                    if (!parentData) {
+                        parentData = readLocalBackupMap()[parentId];
+                    }
+                    if (parentData) {
+                        parentData.pip04WeeklyStore = parentData.pip04WeeklyStore || {};
+                        parentData.pip04WeeklyStore[caseData.weekLabel] = caseData.weekSnapshot;
+                        parentData.currentPip04Week = caseData.weekLabel;
+                        applyCaseDataToUI(parentData);
+                    } else {
+                        pip04WeeklyStore[caseData.weekLabel] = caseData.weekSnapshot;
+                        currentPip04Week = caseData.weekLabel;
+                        document.getElementById("pip04-weekSelect").value = currentPip04Week;
+                        restorePip04Snapshot(currentPip04Week);
+                    }
+                    window.switchTab("pip-04");
+                    window.closeLibraryDrawer();
+                    window.showToast(`已載入「${caseData.weekLabel}」獨立追蹤紀錄表（${caseData.trackDate || ""}）！`);
+                    return;
+                }
                 applyCaseDataToUI(caseData);
                 window.closeLibraryDrawer();
                 window.showToast(`已載入「${caseData.profile?.empName || docId}」之獨立檔案！`);
@@ -2774,6 +2945,8 @@
         window.createNewEmployeeCase = function () {
             const nextNum = String(Math.floor(Math.random() * 900) + 100);
             const newId = `PIP-2026-${nextNum}`;
+            pip04WeeklyStore = {};
+            currentPip04Week = "第 1 週";
             applyCaseDataToUI({
                 profile: {
                     caseId: newId,
@@ -2787,6 +2960,8 @@
                 },
                 fields: [],
                 signaturesData: {},
+                pip04WeeklyStore: {},
+                currentPip04Week: "第 1 週",
                 ytUrl: ""
             });
             window.showToast(`已建立全新空白員工獨立檔案（編號：${newId}）。`);
