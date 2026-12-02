@@ -47,7 +47,7 @@
             border-radius: 3px;
         }
 
-        /* 欄位與自動展開文字區（完整顯示全部文字，不依賴拖拉或內部捲軸） */
+        /* 欄位與自動展開文字區（完整顯示全部文字，不依賴內部捲軸） */
         .form-input,
         .doc-input {
             width: 100%;
@@ -144,7 +144,7 @@
             text-align: center;
         }
 
-        /* ==================== 模式 A：電腦 A4 可列印套表（預設） ==================== */
+        /* ==================== 電腦 A4 可列印套表（唯一顯示模式） ==================== */
         body.mode-a4 {
             background-color: #CBD5E1;
         }
@@ -155,8 +155,9 @@
         }
 
         body.mode-a4 .a4-sheet {
+            --red-box-h: 297mm;
             width: 210mm;
-            min-height: 297mm;
+            min-height: var(--red-box-h);
             margin: 0 auto 1.25rem auto;
             padding: 8mm 10.5mm 10mm 10.5mm;
             background: #FFFFFF;
@@ -166,95 +167,35 @@
             position: relative;
         }
 
-        /* 保留紅色 1 頁基準框（無超頁警告橫幅，列印時自動隱藏） */
+        /* 每個分頁獨立的 A4 紅色基準框 */
         body.mode-a4 .a4-sheet::after {
             content: "";
             position: absolute;
             top: 0;
             left: 0;
             width: 210mm;
-            height: 297mm;
-            border: 1.5px dashed rgba(220, 38, 38, 0.55);
+            height: var(--red-box-h);
+            border: 1.5px dashed rgba(220, 38, 38, 0.65);
             pointer-events: none;
             z-index: 10;
         }
 
-        /* ==================== 模式 B：手機最適版 ==================== */
-        body.mode-mobile {
-            background-color: #F1F5F9;
-        }
-
-        body.mode-mobile #main-workspace {
-            max-width: 680px !important;
-            padding: 0.75rem !important;
-            padding-bottom: 5.25rem !important;
-        }
-
-        body.mode-mobile .a4-sheet {
-            width: 100%;
-            max-width: 680px;
-            min-height: auto;
-            padding: 1rem;
-            margin-bottom: 1rem;
-            border-radius: 0.85rem;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-        }
-
-        body.mode-mobile .a4-sheet::after {
-            display: none;
-        }
-
-        body.mode-mobile .form-input,
-        body.mode-mobile .doc-input,
-        body.mode-mobile select,
-        body.mode-mobile textarea {
-            font-size: 15px !important;
-            padding: 6px 8px !important;
-        }
-
-        body.mode-mobile .official-table,
-        body.mode-mobile .official-table thead,
-        body.mode-mobile .official-table tbody,
-        body.mode-mobile .official-table th,
-        body.mode-mobile .official-table td,
-        body.mode-mobile .official-table tr {
-            display: block;
-            width: 100%;
-        }
-
-        body.mode-mobile .official-table thead {
-            display: none;
-        }
-
-        body.mode-mobile .official-table tr {
-            border: 1px solid #94A3B8;
-            border-radius: 0.5rem;
+        /* 超出本頁紅框後自動推擠至下一頁的視覺與列印換頁標記 */
+        .overflow-next-page-banner {
+            margin-top: 10px;
             margin-bottom: 8px;
-            padding: 6px;
-            background: #FFFFFF;
-        }
-
-        body.mode-mobile .official-table td {
-            border: none;
-            border-bottom: 1px dashed #E2E8F0;
-            padding: 4px 2px;
-        }
-
-        body.mode-mobile .official-table td:last-child {
-            border-bottom: none;
-        }
-
-        body.mode-mobile .official-table td[data-label]::before {
-            content: attr(data-label);
-            display: block;
-            font-size: 11px;
+            padding: 4px 8px;
+            border-top: 2px dashed #DC2626;
+            border-bottom: 1px solid #CBD5E1;
+            background-color: #FEF2F2;
+            color: #991B1B;
+            font-size: 10px;
             font-weight: 700;
-            color: #475569;
-            margin-bottom: 2px;
-        }
-
-        body.mode-mobile .mobile-bottom-bar {
-            display: flex !important;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            page-break-before: always;
+            break-before: page;
         }
 
         /* 簽名欄位左右併排網格 */
@@ -263,7 +204,7 @@
             gap: 5px;
         }
 
-        /* ==================== 列印專用樣式（保留空白手寫簽名區 + 頁次） ==================== */
+        /* ==================== 列印專用樣式（保留空白手寫簽名區 + 頁次 + 自動換頁） ==================== */
         @media print {
             @page {
                 size: A4 portrait;
@@ -297,7 +238,7 @@
             #libraryDrawer,
             #sigModal,
             #toastBox,
-            .mobile-bottom-bar {
+            .page-redbox-bar {
                 display: none !important;
             }
 
@@ -338,6 +279,17 @@
 
             body.print-all-mode .doc-panel {
                 display: block !important;
+            }
+
+            .overflow-next-page-banner {
+                background: transparent !important;
+                border-top: none !important;
+                border-bottom: 1px solid #334155 !important;
+                color: #334155 !important;
+                padding: 2px 0 !important;
+                margin: 0 0 6px 0 !important;
+                page-break-before: always !important;
+                break-before: page !important;
             }
 
             .official-table {
@@ -456,7 +408,7 @@
     <!-- ==================== 2. 主應用程式容器 ==================== -->
     <div id="mainApp" class="hidden min-h-screen flex flex-col">
 
-        <!-- 頂部導覽與雙模式切換工具列 -->
+        <!-- 頂部導覽工具列（手機最適版已隱藏） -->
         <header id="top-toolbar" class="sticky top-0 z-30 bg-[#0F172A] text-white shadow-lg border-b-2 border-[#B45309]">
             <div class="max-w-[1520px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
@@ -476,14 +428,10 @@
                     </div>
                 </div>
 
-                <!-- 雙模式切換器 -->
-                <div class="flex items-center bg-slate-800 p-0.5 rounded-xl border border-slate-700">
-                    <button type="button" id="btn-mode-mobile" onclick="window.setViewMode('mobile')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">
-                        📱 手機最適版
-                    </button>
-                    <button type="button" id="btn-mode-a4" onclick="window.setViewMode('a4')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#B45309] text-white transition">
-                        🖨️ 電腦 A4 可列印套表
-                    </button>
+                <!-- 雙模式切換器（隱藏手機最適版） -->
+                <div class="hidden items-center bg-slate-800 p-0.5 rounded-xl border border-slate-700">
+                    <button type="button" id="btn-mode-mobile" onclick="window.setViewMode('mobile')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300">📱 手機最適版</button>
+                    <button type="button" id="btn-mode-a4" onclick="window.setViewMode('a4')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#B45309] text-white">🖨️ 電腦 A4 可列印套表</button>
                 </div>
 
                 <!-- 右側雲端與操作按鈕 -->
@@ -502,7 +450,7 @@
                     </button>
 
                     <button type="button" onclick="window.printCurrentDocument()" class="px-2.5 py-1.5 text-xs font-medium bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition">
-                        🖨️ 列印A4
+                        🖨️ 列印本頁A4
                     </button>
 
                     <button type="button" onclick="window.lockSystem()" class="px-2.5 py-1.5 text-xs font-medium bg-red-900/80 hover:bg-red-800 text-red-100 border border-red-700/60 rounded-lg transition">
@@ -562,7 +510,7 @@
                     </div>
                     <div>
                         <label class="block font-semibold text-slate-600 mb-0.5">PIP啟動日期</label>
-                        <input type="date" id="mp-startDate" value="2026-12-01" onchange="window.handleMasterProfileChange()" class="form-input text-xs py-1">
+                        <input type="date" id="mp-startDate" value="2026-12-01" oninput="window.handleMasterProfileChange()" class="form-input text-xs py-1">
                     </div>
                 </div>
             </div>
@@ -620,7 +568,7 @@
                         <nav class="space-y-1">
                             <button type="button" onclick="window.switchTab('appendix')" data-target="appendix" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-start gap-2 transition text-slate-600 hover:bg-slate-100">
                                 <span class="font-mono font-bold shrink-0">附錄</span>
-                                <span>附錄 A / B / C 評估指標、簽核權限與制度管理規則</span>
+                                <span>附錄 A / B / C / D 評估指標、簽核權限、管理規則與行為清單</span>
                             </button>
                         </nav>
                     </div>
@@ -638,6 +586,18 @@
 
                 <!-- ==================== PIP-01 員工績效改善計畫正式啟動通知書 ==================== -->
                 <section id="pip-01" class="doc-panel a4-sheet space-y-1.5" data-page-no="1">
+                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
+                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-01', this.value)" class="w-36 accent-rose-600 cursor-pointer">
+                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
+                            <button type="button" onclick="window.resetSheetRedBox('pip-01')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
+                        </div>
+                    </div>
+
                     <div class="border-b-2 border-slate-900 pb-2 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -750,6 +710,18 @@
 
                 <!-- ==================== PIP-02 歷史缺失與客觀事實紀錄表 ==================== -->
                 <section id="pip-02" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="2">
+                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
+                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-02', this.value)" class="w-36 accent-rose-600 cursor-pointer">
+                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
+                            <button type="button" onclick="window.resetSheetRedBox('pip-02')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
+                        </div>
+                    </div>
+
                     <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -928,6 +900,18 @@
 
                 <!-- ==================== PIP-03 正式績效改善計畫書 ==================== -->
                 <section id="pip-03" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="3">
+                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
+                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-03', this.value)" class="w-36 accent-rose-600 cursor-pointer">
+                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
+                            <button type="button" onclick="window.resetSheetRedBox('pip-03')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
+                        </div>
+                    </div>
+
                     <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -1082,6 +1066,18 @@
 
                 <!-- ==================== PIP-04 每週績效改善追蹤紀錄表 ==================== -->
                 <section id="pip-04" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="4">
+                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
+                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-04', this.value)" class="w-36 accent-rose-600 cursor-pointer">
+                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
+                            <button type="button" onclick="window.resetSheetRedBox('pip-04')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
+                        </div>
+                    </div>
+
                     <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -1195,6 +1191,18 @@
 
                 <!-- ==================== PIP-05 員工面談與陳述紀錄表 ==================== -->
                 <section id="pip-05" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="5">
+                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
+                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-05', this.value)" class="w-36 accent-rose-600 cursor-pointer">
+                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
+                            <button type="button" onclick="window.resetSheetRedBox('pip-05')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
+                        </div>
+                    </div>
+
                     <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -1288,6 +1296,18 @@
 
                 <!-- ==================== PIP-06 階段性績效改善評估表 ==================== -->
                 <section id="pip-06" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="6">
+                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
+                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-06', this.value)" class="w-36 accent-rose-600 cursor-pointer">
+                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
+                            <button type="button" onclick="window.resetSheetRedBox('pip-06')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
+                        </div>
+                    </div>
+
                     <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -1402,6 +1422,18 @@
 
                 <!-- ==================== PIP-07 跨店調動及其他職務適任性評估表 ==================== -->
                 <section id="pip-07" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="7">
+                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
+                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-07', this.value)" class="w-36 accent-rose-600 cursor-pointer">
+                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
+                            <button type="button" onclick="window.resetSheetRedBox('pip-07')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
+                        </div>
+                    </div>
+
                     <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -1506,6 +1538,18 @@
 
                 <!-- ==================== PIP-08 PIP結案暨人事處置審查表 ==================== -->
                 <section id="pip-08" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="8">
+                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
+                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('pip-08', this.value)" class="w-36 accent-rose-600 cursor-pointer">
+                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
+                            <button type="button" onclick="window.resetSheetRedBox('pip-08')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
+                        </div>
+                    </div>
+
                     <div class="border-b-2 border-slate-900 pb-1 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
@@ -1668,15 +1712,27 @@
                     </div>
                 </section>
 
-                <!-- ==================== 附錄 A / B / C ==================== -->
+                <!-- ==================== 附錄 A / B / C / D ==================== -->
                 <section id="appendix" class="doc-panel hidden-panel hidden a4-sheet space-y-1.5" data-page-no="9">
+                    <div class="page-redbox-bar no-print mb-2 p-2 bg-rose-50/90 border border-rose-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-rose-800">📐 本頁 A4 紅框底線高度（獨立調整）：</span>
+                            <input type="range" min="240" max="320" value="297" oninput="window.setSheetRedBoxHeight('appendix', this.value)" class="w-36 accent-rose-600 cursor-pointer">
+                            <span class="redbox-val font-mono font-bold text-rose-900">297mm</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="overflow-status text-[11px] font-bold text-emerald-700">✓ 目前內容於 1 頁紅框內</span>
+                            <button type="button" onclick="window.resetSheetRedBox('appendix')" class="px-2 py-0.5 bg-white border border-slate-300 rounded text-[11px] hover:bg-slate-100">重設 297mm</button>
+                        </div>
+                    </div>
+
                     <div class="border-b-2 border-slate-900 pb-1.5 flex flex-wrap items-end justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-[10px] font-bold tracking-widest text-[#B45309] uppercase">不老松足湯養身行館｜制度治理與法遵規範</span>
                                 <span class="text-[10px] font-bold text-red-800 bg-red-50 border border-red-200 px-1.5 py-0 rounded">機密等級：限店長、總監、督導、人資長｜嚴禁翻攝</span>
                             </div>
-                            <h2 class="serif-title text-lg font-black text-slate-900 mt-0.5">附錄 A / B / C｜評估指標、簽核權限與制度管理規則</h2>
+                            <h2 class="serif-title text-lg font-black text-slate-900 mt-0.5">附錄 A / B / C / D｜評估指標、簽核權限、管理規則與行為清單</h2>
                         </div>
                         <div class="text-left sm:text-right text-[10px] text-slate-700">
                             <p>版本：<strong>V1.5</strong> ｜ 制度管理：不老松總部／人資</p>
@@ -1734,6 +1790,64 @@
                         </ol>
                     </div>
 
+                    <div class="section-bar flex items-center justify-between">
+                        <span>附錄 D｜時間與行為追蹤紀錄清單（個案：<span class="bind-caseId font-mono">PIP-2026-001</span> ｜ 員工：<span class="bind-empName">—</span>）</span>
+                        <button type="button" onclick="window.addAppendixBehaviorRow()" class="no-print text-[10px] bg-amber-600 hover:bg-amber-500 text-white px-2 py-0.5 rounded">+ 新增行為紀錄列</button>
+                    </div>
+                    <table class="official-table" id="appendix-behavior-table">
+                        <thead>
+                            <tr>
+                                <th style="width:7%">序號</th>
+                                <th style="width:17%">日期／時間</th>
+                                <th style="width:15%">地點／班別</th>
+                                <th style="width:33%">客觀行為與具體事實描述</th>
+                                <th style="width:14%">狀態／分類</th>
+                                <th style="width:14%">紀錄人／佐證</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center font-mono font-bold">B01</td>
+                                <td><input type="datetime-local" class="form-input text-[10px]"><div class="print-full-text font-mono"></div></td>
+                                <td><input type="text" placeholder="中清店／早班" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                                <td><textarea rows="1" placeholder="客觀描述當下時間點發生的具體行為與處理情形" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                                <td>
+                                    <select class="form-input text-[10px]">
+                                        <option value="待追蹤">待追蹤</option>
+                                        <option value="已提醒">已提醒</option>
+                                        <option value="改善中">改善中</option>
+                                        <option value="已改善">已改善</option>
+                                        <option value="異常事件">異常事件</option>
+                                    </select><div class="print-full-text"></div>
+                                </td>
+                                <td><input type="text" placeholder="紀錄人／影像編號" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                            </tr>
+                            <tr>
+                                <td class="text-center font-mono font-bold">B02</td>
+                                <td><input type="datetime-local" class="form-input text-[10px]"><div class="print-full-text font-mono"></div></td>
+                                <td><input type="text" placeholder="中清店／晚班" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                                <td><textarea rows="1" placeholder="客觀描述當下時間點發生的具體行為與處理情形" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                                <td>
+                                    <select class="form-input text-[10px]">
+                                        <option value="待追蹤">待追蹤</option>
+                                        <option value="已提醒">已提醒</option>
+                                        <option value="改善中">改善中</option>
+                                        <option value="已改善">已改善</option>
+                                        <option value="異常事件">異常事件</option>
+                                    </select><div class="print-full-text"></div>
+                                </td>
+                                <td><input type="text" placeholder="紀錄人／影像編號" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="sig-grid-box grid-cols-2 sm:grid-cols-4">
+                        <div class="sig-slot" data-sig-id="appd-manager" data-sig-label="店長紀錄簽名"></div>
+                        <div class="sig-slot" data-sig-id="appd-director" data-sig-label="總監審核簽名"></div>
+                        <div class="sig-slot" data-sig-id="appd-supervisor" data-sig-label="督導審核簽名"></div>
+                        <div class="sig-slot" data-sig-id="appd-hr" data-sig-label="人資審核簽名"></div>
+                    </div>
+
                     <div class="pt-1 text-[9.5px] text-slate-600 flex flex-wrap justify-between gap-2 border-t border-slate-200">
                         <span><strong>制度生效日期：</strong>經公司核准後另行公告。</span>
                         <span><strong>制度管理單位：</strong>不老松總部／人資。</span>
@@ -1747,22 +1861,6 @@
                 </section>
 
             </main>
-        </div>
-
-        <!-- 手機版底部快捷導覽列 -->
-        <div class="mobile-bottom-bar hidden fixed bottom-0 inset-x-0 z-30 bg-[#0F172A] text-white border-t border-slate-700 px-2 py-1.5 items-center justify-around shadow-2xl no-print">
-            <button type="button" onclick="window.toggleMobileSidebar()" class="flex flex-col items-center justify-center px-3 py-1 text-[11px] text-slate-200">
-                <span>☰ 表單目錄</span>
-            </button>
-            <button type="button" onclick="window.setViewMode('a4')" class="flex flex-col items-center justify-center px-3 py-1 text-[11px] text-amber-300 font-semibold">
-                <span>🖨️ 切換A4</span>
-            </button>
-            <button type="button" onclick="window.saveCurrentCaseToCloud(true)" class="flex flex-col items-center justify-center px-3 py-1 text-[11px] text-emerald-300 font-semibold">
-                <span>☁️ 雲端儲存</span>
-            </button>
-            <button type="button" onclick="window.printCurrentDocument()" class="flex flex-col items-center justify-center px-3 py-1 text-[11px] text-slate-200">
-                <span>🖨️ 列印A4</span>
-            </button>
         </div>
     </div>
 
@@ -1824,12 +1922,13 @@
     <!-- 提示訊息框 -->
     <div id="toastBox" class="fixed bottom-16 sm:bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xl border border-amber-500 no-print"></div>
 
-    <!-- ==================== 5. 核心互動、自動撐高與簽名腳本 ==================== -->
+    <!-- ==================== 5. 核心互動、獨立紅框自動分頁推擠與簽名腳本 ==================== -->
     <script>
         const DEFAULT_PASS = "admin999";
         let currentDocId = "pip-01";
         let currentOperator = "中清店店長";
         let signaturesData = {};
+        let sheetRedBoxHeights = {};
         let activeSigSlotId = "";
         let activeSigLabel = "";
         let clockInterval = null;
@@ -1891,26 +1990,115 @@
             document.getElementById("sidebarNav").classList.toggle("-translate-x-full");
         };
 
-        window.setViewMode = function (mode) {
-            const body = document.body;
-            const btnMobile = document.getElementById("btn-mode-mobile");
-            const btnA4 = document.getElementById("btn-mode-a4");
-
-            if (mode === "mobile") {
-                body.classList.remove("mode-a4");
-                body.classList.add("mode-mobile");
-                btnMobile.className = "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#B45309] text-white transition";
-                btnA4.className = "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition";
-                try { localStorage.setItem("bulaosong_view_mode", "mobile"); } catch (_) {}
-            } else {
-                body.classList.remove("mode-mobile");
-                body.classList.add("mode-a4");
-                btnA4.className = "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#B45309] text-white transition";
-                btnMobile.className = "px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition";
-                try { localStorage.setItem("bulaosong_view_mode", "a4"); } catch (_) {}
-            }
+        window.setViewMode = function () {
+            document.body.classList.remove("mode-mobile");
+            document.body.classList.add("mode-a4");
             setTimeout(window.autoExpandAllTextareas, 40);
         };
+
+        /* ==================== 各分頁獨立調整紅框高度與自動推擠溢出內容至下一頁 ==================== */
+        window.setSheetRedBoxHeight = function (sheetId, mmValue) {
+            const sheet = document.getElementById(sheetId);
+            if (!sheet) return;
+            const mm = Number(mmValue) || 297;
+            sheetRedBoxHeights[sheetId] = mm;
+            sheet.style.setProperty("--red-box-h", `${mm}mm`);
+            const valLabel = sheet.querySelector(".redbox-val");
+            if (valLabel) valLabel.textContent = `${mm}mm`;
+            const slider = sheet.querySelector(".page-redbox-bar input[type='range']");
+            if (slider) slider.value = mm;
+            window.evaluateSheetOverflow(sheet);
+        };
+
+        window.resetSheetRedBox = function (sheetId) {
+            window.setSheetRedBoxHeight(sheetId, 297);
+        };
+
+        window.evaluateSheetOverflow = function (sheet) {
+            if (!sheet || sheet.classList.contains("hidden")) return;
+
+            // 先清除舊的動態分頁標記與分拆表
+            sheet.querySelectorAll(".overflow-next-page-banner").forEach((el) => el.remove());
+
+            const mm = sheetRedBoxHeights[sheet.id] || 297;
+            // 1mm 約等於 3.7795px，預留上下邊距空間
+            const maxPx = mm * 3.7795;
+            const sheetRect = sheet.getBoundingClientRect();
+            const boundaryY = sheetRect.top + maxPx;
+
+            const statusEl = sheet.querySelector(".overflow-status");
+            let overflowCount = 0;
+            let pageIndex = 2;
+
+            // 檢查該分頁內所有直接子區塊（排除控制列與頁尾）
+            const children = Array.from(sheet.children).filter(
+                (el) => !el.classList.contains("page-redbox-bar") && !el.classList.contains("print-page-footer")
+            );
+
+            for (const child of children) {
+                const rect = child.getBoundingClientRect();
+                // 若為表格且跨過紅框底線，逐列檢查是哪一列開始超出紅框
+                if (child.tagName === "TABLE" && rect.top < boundaryY && rect.bottom > boundaryY) {
+                    const rows = Array.from(child.querySelectorAll("tbody tr"));
+                    for (const row of rows) {
+                        const rRect = row.getBoundingClientRect();
+                        if (rRect.bottom > boundaryY) {
+                            // 將超出紅框的表格列搬移至該表下方的「續下頁表格」中，避免文字被切斷
+                            let nextTable = child.nextElementSibling;
+                            if (!nextTable || !nextTable.classList.contains("overflow-cont-table")) {
+                                const banner = document.createElement("div");
+                                banner.className = "overflow-next-page-banner";
+                                banner.innerHTML = `<span>⬇ 超出紅框內容已自動移至第 ${pageIndex} 頁（列印時自動換頁）</span><span>續下頁（第 ${pageIndex} 頁）</span>`;
+                                child.after(banner);
+
+                                nextTable = document.createElement("table");
+                                nextTable.className = child.className + " overflow-cont-table";
+                                const origThead = child.querySelector("thead");
+                                if (origThead) nextTable.appendChild(origThead.cloneNode(true));
+                                const newTbody = document.createElement("tbody");
+                                nextTable.appendChild(newTbody);
+                                banner.after(nextTable);
+                                pageIndex++;
+                            }
+                            nextTable.querySelector("tbody").appendChild(row);
+                            overflowCount++;
+                        }
+                    }
+                } else if (rect.bottom > boundaryY && overflowCount === 0) {
+                    // 整塊區塊（例如簽核區、附錄區塊）超出紅框底線時，在前方插入強制換頁線移至下一頁
+                    const banner = document.createElement("div");
+                    banner.className = "overflow-next-page-banner";
+                    banner.innerHTML = `<span>⬇ 超出紅框內容已自動移至第 ${pageIndex} 頁（列印時自動換頁）</span><span>續下頁（第 ${pageIndex} 頁）</span>`;
+                    child.before(banner);
+                    overflowCount++;
+                    pageIndex++;
+                }
+            }
+
+            if (statusEl) {
+                if (overflowCount > 0) {
+                    statusEl.textContent = `⚠ 已自動將超出紅框的內容移至第 2 頁`;
+                    statusEl.className = "overflow-status text-[11px] font-bold text-rose-700";
+                } else {
+                    statusEl.textContent = `✓ 目前內容於 1 頁紅框內`;
+                    statusEl.className = "overflow-status text-[11px] font-bold text-emerald-700";
+                }
+            }
+        };
+
+        function mergeOverflowTablesBack(sheet) {
+            if (!sheet) return;
+            sheet.querySelectorAll(".overflow-cont-table").forEach((contTable) => {
+                const prevBanner = contTable.previousElementSibling;
+                const origTable = prevBanner ? prevBanner.previousElementSibling : null;
+                if (origTable && origTable.tagName === "TABLE") {
+                    const origTbody = origTable.querySelector("tbody");
+                    contTable.querySelectorAll("tbody tr").forEach((r) => origTbody.appendChild(r));
+                }
+                contTable.remove();
+            });
+            sheet.querySelectorAll(".overflow-next-page-banner").forEach((b) => b.remove());
+        }
 
         window.switchTab = function (targetId) {
             currentDocId = targetId;
@@ -1957,12 +2145,24 @@
         };
 
         window.autoExpandAllTextareas = function () {
+            document.querySelectorAll(".doc-panel").forEach((sheet) => {
+                if (!sheet.classList.contains("hidden")) {
+                    mergeOverflowTablesBack(sheet);
+                }
+            });
+
             document.querySelectorAll("#main-workspace textarea").forEach((ta) => {
                 ta.style.height = "auto";
                 const minH = ta.classList.contains("evidence-narrative") ? 46 : 30;
                 ta.style.height = Math.max(minH, ta.scrollHeight + 2) + "px";
             });
             syncPrintTextBlocks();
+
+            document.querySelectorAll(".doc-panel").forEach((sheet) => {
+                if (!sheet.classList.contains("hidden")) {
+                    window.evaluateSheetOverflow(sheet);
+                }
+            });
         };
 
         function syncPrintTextBlocks() {
@@ -2006,8 +2206,6 @@
 
         window.handleNotifyDateChange = function (newDate) {
             if (!newDate) return;
-            const notifyInput = document.getElementById("pip01-notifyDate");
-            if (notifyInput) notifyInput.dataset.touched = "true";
             const masterStartInput = document.getElementById("mp-startDate");
             if (masterStartInput) masterStartInput.value = newDate;
 
@@ -2050,6 +2248,8 @@
         };
 
         window.addEventRow = function () {
+            const sheet = document.getElementById("pip-02");
+            mergeOverflowTablesBack(sheet);
             const tbody = document.querySelector("#pip02-events-table tbody");
             if (!tbody) return;
             const code = "E" + String(tbody.rows.length + 1).padStart(3, "0");
@@ -2091,6 +2291,8 @@
         };
 
         window.addInterviewRow = function () {
+            const sheet = document.getElementById("pip-02");
+            mergeOverflowTablesBack(sheet);
             const tbody = document.querySelector("#pip02-interview-table tbody");
             if (!tbody) return;
             const tr = document.createElement("tr");
@@ -2106,6 +2308,8 @@
         };
 
         window.addRoleEvalRow = function () {
+            const sheet = document.getElementById("pip-07");
+            mergeOverflowTablesBack(sheet);
             const tbody = document.querySelector("#pip07-roles-table tbody");
             if (!tbody) return;
             const tr = document.createElement("tr");
@@ -2115,6 +2319,34 @@
                 <td data-label="是否有職缺"><select class="form-input text-[10px]"><option value="有職缺">有職缺</option><option value="無職缺">無職缺</option></select><div class="print-full-text"></div></td>
                 <td data-label="員工能力是否符合"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
                 <td data-label="評估結果"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+            `;
+            tbody.appendChild(tr);
+            setTimeout(window.autoExpandAllTextareas, 30);
+        };
+
+        /* 附錄 D：動態新增時間與行為追蹤紀錄列 */
+        window.addAppendixBehaviorRow = function () {
+            const sheet = document.getElementById("appendix");
+            mergeOverflowTablesBack(sheet);
+            const tbody = document.querySelector("#appendix-behavior-table tbody");
+            if (!tbody) return;
+            const code = "B" + String(tbody.rows.length + 1).padStart(2, "0");
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td class="text-center font-mono font-bold">${code}</td>
+                <td><input type="datetime-local" class="form-input text-[10px]"><div class="print-full-text font-mono"></div></td>
+                <td><input type="text" placeholder="門市／班別" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                <td><textarea rows="1" placeholder="客觀描述當下時間點發生的具體行為與處理情形" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                <td>
+                    <select class="form-input text-[10px]">
+                        <option value="待追蹤">待追蹤</option>
+                        <option value="已提醒">已提醒</option>
+                        <option value="改善中">改善中</option>
+                        <option value="已改善">已改善</option>
+                        <option value="異常事件">異常事件</option>
+                    </select><div class="print-full-text"></div>
+                </td>
+                <td><input type="text" placeholder="紀錄人／影像編號" class="form-input text-[10px]"><div class="print-full-text"></div></td>
             `;
             tbody.appendChild(tr);
             setTimeout(window.autoExpandAllTextareas, 30);
@@ -2199,14 +2431,30 @@
             sigCanvas.addEventListener("touchend", stopDraw);
         }
 
-        function formatTimestamp(date) {
-            const pad = (n) => String(n).padStart(2, "0");
-            return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())} (CST)`;
+        function formatTaiwanTime(date) {
+            try {
+                const parts = new Intl.DateTimeFormat("zh-TW", {
+                    timeZone: "Asia/Taipei",
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: false
+                }).formatToParts(date);
+                const map = {};
+                parts.forEach((p) => { map[p.type] = p.value; });
+                return `${map.year}-${map.month}-${map.day} ${map.hour}:${map.minute}:${map.second} (CST)`;
+            } catch (_) {
+                const pad = (n) => String(n).padStart(2, "0");
+                return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())} (CST)`;
+            }
         }
 
         function updateLiveClock() {
             const el = document.getElementById("sig-live-clock");
-            if (el) el.textContent = formatTimestamp(new Date());
+            if (el) el.textContent = formatTaiwanTime(new Date());
         }
 
         window.openSigModal = function (sigId, label) {
@@ -2249,7 +2497,7 @@
             }
             const signerName = document.getElementById("sigSignerNameInput").value.trim() || "未填寫姓名";
             const now = new Date();
-            const timestamp = formatTimestamp(now);
+            const timestamp = formatTaiwanTime(now);
             const randomHex = Math.random().toString(16).substring(2, 10).toUpperCase();
             const hash = `BLS-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}-${randomHex}`;
 
@@ -2331,21 +2579,8 @@
             initSignatureCanvas();
             window.renderAllSignatureSlots();
             window.handleMasterProfileChange();
+            window.setViewMode();
             window.autoExpandAllTextareas();
-
-            let savedMode = null;
-            try { savedMode = localStorage.getItem("bulaosong_view_mode"); } catch (_) {}
-            if (savedMode) {
-                window.setViewMode(savedMode);
-            } else if (window.innerWidth < 768) {
-                window.setViewMode("mobile");
-            } else {
-                window.setViewMode("a4");
-            }
-
-            document.getElementById("pip01-notifyDate")?.addEventListener("change", function () {
-                this.dataset.touched = "true";
-            });
 
             document.getElementById("main-workspace").addEventListener("input", () => {
                 window.autoExpandAllTextareas();
@@ -2434,6 +2669,27 @@
             });
         } catch (err) {
             console.warn("Firebase SDK 初始化略過，使用 REST/本機備援:", err);
+        }
+
+        function getTaiwanUploadTimestamp() {
+            try {
+                const parts = new Intl.DateTimeFormat("zh-TW", {
+                    timeZone: "Asia/Taipei",
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false
+                }).formatToParts(new Date());
+                const map = {};
+                parts.forEach((p) => { map[p.type] = p.value; });
+                return `${map.year}-${map.month}-${map.day} ${map.hour}:${map.minute}`;
+            } catch (_) {
+                const d = new Date();
+                const pad = (n) => String(n).padStart(2, "0");
+                return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+            }
         }
 
         function updateFirebaseStatus(isOnline, text) {
@@ -2554,6 +2810,7 @@
 
             const fields = [];
             document.querySelectorAll("#main-workspace input, #main-workspace textarea, #main-workspace select").forEach((el, idx) => {
+                if (el.closest(".page-redbox-bar")) return;
                 if (el.type === "checkbox" || el.type === "radio") {
                     fields.push({ idx, checked: el.checked });
                 } else {
@@ -2565,9 +2822,10 @@
                 profile,
                 fields,
                 signaturesData,
+                sheetRedBoxHeights,
                 ytUrl: document.getElementById("yt-url-input")?.value || "",
                 updatedBy: currentOperator,
-                updatedAtIso: new Date().toISOString()
+                updatedAtTw: getTaiwanUploadTimestamp()
             };
         }
 
@@ -2585,18 +2843,26 @@
             }
 
             document.querySelectorAll("#main-workspace input, #main-workspace textarea, #main-workspace select").forEach((el) => {
+                if (el.closest(".page-redbox-bar")) return;
                 if (el.type === "checkbox" || el.type === "radio") el.checked = false;
                 else if (el.tagName === "SELECT") el.selectedIndex = 0;
                 else if (el.id !== "yt-location" && el.id !== "yt-permission") el.value = "";
             });
 
             if (Array.isArray(data.fields)) {
-                const allFields = document.querySelectorAll("#main-workspace input, #main-workspace textarea, #main-workspace select");
+                const allFields = Array.from(document.querySelectorAll("#main-workspace input, #main-workspace textarea, #main-workspace select"))
+                    .filter((el) => !el.closest(".page-redbox-bar"));
                 data.fields.forEach((item) => {
                     const el = allFields[item.idx];
                     if (!el) return;
                     if (el.type === "checkbox" || el.type === "radio") el.checked = Boolean(item.checked);
                     else el.value = item.value ?? "";
+                });
+            }
+
+            if (data.sheetRedBoxHeights && typeof data.sheetRedBoxHeights === "object") {
+                Object.keys(data.sheetRedBoxHeights).forEach((sid) => {
+                    window.setSheetRedBoxHeight(sid, data.sheetRedBoxHeights[sid]);
                 });
             }
 
@@ -2660,7 +2926,7 @@
 
             if (cloudSaved) {
                 updateFirebaseStatus(true, "雲端已同步");
-                if (notify) window.showToast(`已將「${payload.profile.empName || docId}」獨立檔案儲存至雲端！`);
+                if (notify) window.showToast(`已於 ${payload.updatedAtTw} 將「${payload.profile.empName || docId}」上傳至雲端！`);
             } else {
                 updateFirebaseStatus(false, "本機備援已存");
                 if (notify) window.showToast(`已將「${payload.profile.empName || docId}」儲存於本機檔案庫。`);
@@ -2716,7 +2982,7 @@
                     const c = casesMap[key] || {};
                     const p = c.profile || {};
                     const sigCount = c.signaturesData ? Object.keys(c.signaturesData).length : 0;
-                    const updatedStr = c.updatedAtIso ? c.updatedAtIso.replace("T", " ").substring(0, 16) : "";
+                    const updatedStr = c.updatedAtTw || (c.updatedAtIso ? c.updatedAtIso.replace("T", " ").substring(0, 16) : "");
                     return `
                         <div class="border border-slate-200 hover:border-[#B45309] rounded-xl p-3 bg-white shadow-2xs transition space-y-2">
                             <div class="flex items-start justify-between gap-2">
@@ -2727,7 +2993,7 @@
                                         <span class="text-xs text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">${p.role || "一般員工"}</span>
                                     </div>
                                     <p class="text-[11px] text-slate-500 mt-1">門市：${p.store || "—"} ｜ 啟動日：${p.startDate || "—"} ｜ 已簽署：${sigCount} 處</p>
-                                    <p class="text-[10px] text-slate-400">最後更新：${updatedStr} (${c.updatedBy || "主管"})</p>
+                                    <p class="text-[10px] text-slate-500 font-medium">最後更新：${updatedStr} (${c.updatedBy || "主管"})</p>
                                 </div>
                             </div>
                             <div class="flex items-center justify-end gap-2 pt-1 border-t border-slate-100">
@@ -2790,6 +3056,7 @@
                 },
                 fields: [],
                 signaturesData: {},
+                sheetRedBoxHeights: {},
                 ytUrl: ""
             });
             window.showToast(`已建立全新空白員工獨立檔案（編號：${newId}）。`);
