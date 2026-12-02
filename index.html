@@ -1837,6 +1837,30 @@
         </div>
     </div>
 
+    <!-- ==================== 3.5. 歷史備份密碼驗證彈窗 ==================== -->
+    <div id="backupAuthModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden border border-slate-700">
+            <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between border-b-2 border-amber-600">
+                <div class="flex items-center gap-2">
+                    <span>🛡️</span>
+                    <h3 class="text-sm font-bold">歷史備份區｜安全密碼驗證</h3>
+                </div>
+                <button type="button" onclick="window.closeBackupAuthModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+            </div>
+            <form id="backup-auth-form" class="p-4 space-y-3 text-xs">
+                <p class="text-slate-600">檢視或還原「自動防覆蓋歷史備份」需輸入專屬管理密碼：</p>
+                <div>
+                    <input type="password" id="backup-auth-pwd" placeholder="請輸入歷史備份開啟密碼" class="form-input py-2 text-sm">
+                    <p id="backup-auth-error" class="hidden text-red-600 font-bold mt-1">密碼錯誤，無法開啟歷史備份區。</p>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="window.closeBackupAuthModal()" class="px-3.5 py-2 rounded-lg border border-slate-300 font-bold text-slate-700 hover:bg-slate-100">取消</button>
+                    <button type="submit" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold">驗證並展開備份</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== 4. 電子手寫簽名彈窗 ==================== -->
     <div id="sigModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 no-print">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-300">
@@ -1904,6 +1928,8 @@
         let activeSigSlotId = "";
         let activeSigLabel = "";
         let expandedTreeNodes = {};
+        let backupSectionUnlocked = false;
+        const BACKUP_PASS = "7310168888";
 
         function calcPlusDays(isoDate, days) {
             if (!isoDate) return "";
@@ -2561,8 +2587,46 @@
         };
 
         window.closeLibraryDrawer = function () {
+            backupSectionUnlocked = false;
             document.getElementById("libraryDrawer").classList.add("hidden");
         };
+
+        window.handleBackupSectionToggle = function () {
+            if (backupSectionUnlocked) {
+                backupSectionUnlocked = false;
+                if (typeof window.fetchAllCloudCases === "function") {
+                    window.fetchAllCloudCases();
+                }
+                return;
+            }
+            const errEl = document.getElementById("backup-auth-error");
+            const inp = document.getElementById("backup-auth-pwd");
+            if (errEl) errEl.classList.add("hidden");
+            if (inp) inp.value = "";
+            document.getElementById("backupAuthModal").classList.remove("hidden");
+            setTimeout(() => inp?.focus(), 50);
+        };
+
+        window.closeBackupAuthModal = function () {
+            document.getElementById("backupAuthModal").classList.add("hidden");
+        };
+
+        document.getElementById("backup-auth-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const val = (document.getElementById("backup-auth-pwd")?.value || "").trim();
+            const errEl = document.getElementById("backup-auth-error");
+            if (val !== BACKUP_PASS) {
+                if (errEl) errEl.classList.remove("hidden");
+                return;
+            }
+            if (errEl) errEl.classList.add("hidden");
+            backupSectionUnlocked = true;
+            window.closeBackupAuthModal();
+            if (typeof window.fetchAllCloudCases === "function") {
+                window.fetchAllCloudCases();
+            }
+            window.showToast("已驗證密碼並展開歷史備份快照區。");
+        });
 
         window.toggleCaseTreeNode = function (parentKey) {
             expandedTreeNodes[parentKey] = !expandedTreeNodes[parentKey];
@@ -3224,27 +3288,36 @@
             if (backupSnapshots.length > 0) {
                 const sortedBaks = backupSnapshots.sort((a, b) => b.key.localeCompare(a.key)).slice(0, 15);
                 html += `
-                    <div class="pt-3 mt-3 border-t-2 border-slate-200">
-                        <p class="text-[11px] font-bold text-slate-600 mb-2">🛡️ 自動防覆蓋歷史備份（最近 ${sortedBaks.length} 筆）</p>
-                        <div class="space-y-1.5">
-                            ${sortedBaks.map(({ key, data }) => {
-                                const p = data.profile || {};
-                                const origId = data.backupOf || key.split("__BAK_")[0];
-                                const bakTime = data.backupCreatedAtTw || data.updatedAtTw || "";
-                                return `
-                                    <div class="border border-slate-200 rounded-lg p-2 bg-slate-50 flex items-center justify-between gap-2">
-                                        <div class="min-w-0">
-                                            <div class="flex items-center gap-1.5 flex-wrap">
-                                                <span class="font-mono text-[11px] font-bold text-slate-700">${origId}</span>
-                                                <span class="text-[11px] font-bold text-slate-900">${p.empName || "（未命名）"}</span>
-                                            </div>
-                                            <p class="text-[10px] text-slate-500">備份時間：${bakTime}</p>
-                                        </div>
-                                        <button type="button" onclick="window.loadCloudCase('${key}')" class="px-2.5 py-1 text-[11px] font-semibold bg-slate-700 hover:bg-slate-800 text-white rounded shrink-0">還原此備份</button>
-                                    </div>
-                                `;
-                            }).join("")}
+                    <div class="pt-2.5 mt-2.5 border-t border-slate-200">
+                        <div class="flex items-center justify-end">
+                            <button type="button" onclick="window.handleBackupSectionToggle()" title="自動防覆蓋歷史備份（需密碼開啟）" class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-600 text-[10.5px] font-bold transition">
+                                <span>🛡️</span>
+                                <span>${sortedBaks.length}</span>
+                                <span>${backupSectionUnlocked ? "🔓 收合" : "🔒"}</span>
+                            </button>
                         </div>
+                        ${backupSectionUnlocked ? `
+                            <div class="mt-2 space-y-1.5 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                                <p class="text-[10.5px] font-bold text-slate-600 px-1">🛡️ 自動防覆蓋歷史備份（最近 ${sortedBaks.length} 筆）</p>
+                                ${sortedBaks.map(({ key, data }) => {
+                                    const p = data.profile || {};
+                                    const origId = data.backupOf || key.split("__BAK_")[0];
+                                    const bakTime = data.backupCreatedAtTw || data.updatedAtTw || "";
+                                    return `
+                                        <div class="border border-slate-200 rounded-lg p-2 bg-white flex items-center justify-between gap-2">
+                                            <div class="min-w-0">
+                                                <div class="flex items-center gap-1.5 flex-wrap">
+                                                    <span class="font-mono text-[11px] font-bold text-slate-700">${origId}</span>
+                                                    <span class="text-[11px] font-bold text-slate-900">${p.empName || "（未命名）"}</span>
+                                                </div>
+                                                <p class="text-[10px] text-slate-500">備份時間：${bakTime}</p>
+                                            </div>
+                                            <button type="button" onclick="window.loadCloudCase('${key}')" class="px-2.5 py-1 text-[11px] font-semibold bg-slate-700 hover:bg-slate-800 text-white rounded shrink-0">還原此備份</button>
+                                        </div>
+                                    `;
+                                }).join("")}
+                            </div>
+                        ` : ""}
                     </div>
                 `;
             }
