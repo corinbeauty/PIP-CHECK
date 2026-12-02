@@ -84,17 +84,6 @@
             box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.16);
         }
 
-        .auto-bound-field {
-            background-color: #F8FAFC;
-            border-bottom: 1.5px solid #64748B;
-            padding: 0.2rem 0.45rem;
-            font-weight: 700;
-            color: #0F172A;
-            min-height: 1.55rem;
-            display: inline-flex;
-            align-items: center;
-        }
-
         .sig-canvas {
             touch-action: none;
             cursor: crosshair;
@@ -129,9 +118,9 @@
         .official-table th,
         .official-table td {
             border: 1px solid #475569;
-            padding: 2.5px 5px;
+            padding: 3px 5px;
             vertical-align: top;
-            line-height: 1.34;
+            line-height: 1.35;
             word-break: break-word;
             overflow-wrap: anywhere;
             min-width: 0;
@@ -172,7 +161,7 @@
             gap: 5px;
         }
 
-        /* ==================== 列印專用樣式（保留空白手寫簽名區 + 頁次 + 自動換頁） ==================== */
+        /* ==================== 列印專用樣式（保留空白手寫簽名區 + 頁次 + 完整框線） ==================== */
         @media print {
             @page {
                 size: A4 portrait;
@@ -588,66 +577,85 @@
                     </table>
 
                     <div class="section-bar">一、通知目的</div>
-                    <p class="text-[10.5px] leading-snug text-slate-800">
-                        為確保員工工作品質、職務執行能力及門市營運管理符合公司要求，並協助員工改善工作表現、提升職務適任性，公司正式啟動員工績效改善計畫（Performance Improvement Plan，簡稱PIP）。本計畫目的在於提供明確的改善方向、合理的改善期限及必要的輔導資源，並透過客觀紀錄及定期評估，確認員工是否符合現任職務要求。
-                    </p>
+                    <table class="official-table">
+                        <tr>
+                            <td class="text-[10.5px] leading-snug text-slate-800">
+                                為確保員工工作品質、職務執行能力及門市營運管理符合公司要求，並協助員工改善工作表現、提升職務適任性，公司正式啟動員工績效改善計畫（Performance Improvement Plan，簡稱PIP）。本計畫目的在於提供明確的改善方向、合理的改善期限及必要的輔導資源，並透過客觀紀錄及定期評估，確認員工是否符合現任職務要求。
+                            </td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">二、改善依據</div>
-                    <ol class="list-decimal list-inside grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-0.5 text-[10.5px] leading-snug text-slate-800">
-                        <li>過往主管面談及訪談紀錄。</li>
-                        <li>歷次工作要求及改善事項。</li>
-                        <li>日常工作執行情形及主管觀察紀錄。</li>
-                        <li>經合法取得且與工作管理目的相關之影像及其他客觀紀錄。</li>
-                        <li class="sm:col-span-2">員工工作成果及相關管理紀錄（上述資料將依實際發生日期及內容整理，並提供員工就相關事項陳述意見之機會）。</li>
-                    </ol>
+                    <table class="official-table">
+                        <tr>
+                            <td style="width:50%">1. 過往主管面談及訪談紀錄。</td>
+                            <td style="width:50%">2. 歷次工作要求及改善事項。</td>
+                        </tr>
+                        <tr>
+                            <td>3. 日常工作執行情形及主管觀察紀錄。</td>
+                            <td>4. 經合法取得且與工作管理目的相關之影像及其他客觀紀錄。</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">5. 員工工作成果及相關管理紀錄（上述資料將依實際發生日期及內容整理，並提供員工就相關事項陳述意見之機會）。</td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">三、改善期間及方式（自正式通知日起30日，分階段進行）</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px]">
-                        <div class="p-1.5 bg-slate-50 border border-slate-300 rounded"><strong>第一階段：</strong>改善項目說明及執行。</div>
-                        <div class="p-1.5 bg-slate-50 border border-slate-300 rounded"><strong>第二階段：</strong>改善成果追蹤及階段性評估。</div>
-                        <div class="p-1.5 bg-slate-50 border border-slate-300 rounded"><strong>第三階段：</strong>持續改善及必要之職務適任性評估。</div>
-                        <div class="p-1.5 bg-slate-50 border border-slate-300 rounded"><strong>最終階段：</strong>整體成果審查及後續處置。</div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <td style="width:25%"><strong>第一階段：</strong>改善項目說明及執行。</td>
+                            <td style="width:25%"><strong>第二階段：</strong>改善成果追蹤及階段性評估。</td>
+                            <td style="width:25%"><strong>第三階段：</strong>持續改善及必要之職務適任性評估。</td>
+                            <td style="width:25%"><strong>最終階段：</strong>整體成果審查及後續處置。</td>
+                        </tr>
+                    </table>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10.5px] leading-snug text-slate-800">
-                        <div>
-                            <div class="section-bar">四、員工應配合事項</div>
-                            <ol class="list-decimal list-inside space-y-0.5 text-[10px]">
-                                <li>依公司工作規範及主管合理工作指示執行職務。</li>
-                                <li>針對列明之改善事項提出具體改善行動。</li>
-                                <li>配合定期面談及改善成果檢核。</li>
-                                <li>對於評估內容如有不同意見，得提出書面說明及相關佐證。</li>
-                            </ol>
-                        </div>
-                        <div>
-                            <div class="section-bar">五、公司提供之協助</div>
-                            <p class="text-[10px] leading-snug p-1">
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:50%">四、員工應配合事項</th>
+                            <th style="width:50%">五、公司提供之協助</th>
+                        </tr>
+                        <tr>
+                            <td>
+                                1. 依公司工作規範及主管合理工作指示執行職務。<br>
+                                2. 針對列明之改善事項提出具體改善行動。<br>
+                                3. 配合定期面談及改善成果檢核。<br>
+                                4. 對於評估內容如有不同意見，得提出書面說明及相關佐證。
+                            </td>
+                            <td>
                                 公司將依改善項目提供必要之工作指導、教育訓練、主管輔導及定期回饋，並確保評估標準具有合理性及可執行性。
-                            </p>
-                        </div>
-                    </div>
+                            </td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">六、改善結果及後續處理</div>
-                    <ul class="list-disc list-inside space-y-0.5 text-[10px] leading-snug text-slate-800">
-                        <li><strong class="text-emerald-800">改善達標：</strong>恢復一般績效管理程序。</li>
-                        <li><strong class="text-amber-800">現任職務適任性不足，但有其他適任職務：</strong>評估其他職務或門市調動，並依法辦理。</li>
-                        <li><strong class="text-red-800">經輔導、訓練及其他合理安置措施後，仍確認無法勝任工作：</strong>由公司依法審查是否符合勞動基準法相關終止契約事由。</li>
-                    </ul>
-                    <p class="text-[10px] font-bold text-amber-950 bg-amber-50 border border-amber-300 rounded px-2 py-1">
-                        ※ 本計畫不代表公司已預先決定終止勞動契約，所有後續處置均應依相關法令及個案事實辦理。
-                    </p>
+                    <table class="official-table">
+                        <tr>
+                            <td>
+                                • <strong class="text-emerald-800">改善達標：</strong>恢復一般績效管理程序。<br>
+                                • <strong class="text-amber-800">現任職務適任性不足，但有其他適任職務：</strong>評估其他職務或門市調動，並依法辦理。<br>
+                                • <strong class="text-red-800">經輔導、訓練及其他合理安置措施後，仍確認無法勝任工作：</strong>由公司依法審查是否符合勞動基準法相關終止契約事由。<br>
+                                <span class="font-bold text-amber-950">※ 本計畫不代表公司已預先決定終止勞動契約，所有後續處置均應依相關法令及個案事實辦理。</span>
+                            </td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">七、簽收確認</div>
-                    <div class="grid grid-cols-4 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
-                        <div><span class="block text-slate-500">員工姓名</span><div class="auto-bound-field w-full bind-empName"></div></div>
-                        <div><span class="block text-slate-500">職務</span><div class="auto-bound-field w-full bind-role"></div></div>
-                        <div>
-                            <label class="block text-slate-500">通知日期</label>
-                            <input type="date" id="pip01-notifyDate" value="2026-12-01" oninput="window.handleNotifyDateChange(this.value)" onchange="window.handleNotifyDateChange(this.value)" class="form-input text-[10px] py-0.5 font-semibold">
-                            <div class="print-full-text"></div>
-                        </div>
-                        <div><span class="block text-slate-500">主管姓名</span><div class="auto-bound-field w-full bind-managerName"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:12%">員工姓名</th>
+                            <td style="width:13%" class="font-bold bind-empName">—</td>
+                            <th style="width:12%">職務</th>
+                            <td style="width:13%" class="font-bold bind-role">一般員工</td>
+                            <th style="width:12%">通知日期</th>
+                            <td style="width:13%">
+                                <input type="date" id="pip01-notifyDate" value="2026-12-01" oninput="window.handleNotifyDateChange(this.value)" onchange="window.handleNotifyDateChange(this.value)" class="form-input text-[10px] py-0.5 font-semibold">
+                                <div class="print-full-text"></div>
+                            </td>
+                            <th style="width:12%">主管姓名</th>
+                            <td style="width:13%" class="font-bold bind-managerName">中清店店長</td>
+                        </tr>
+                    </table>
 
                     <div class="sig-grid-box grid-cols-2 sm:grid-cols-5">
                         <div class="sig-slot" data-sig-id="pip01-manager" data-sig-label="店長簽名"></div>
@@ -657,10 +665,14 @@
                         <div class="sig-slot" data-sig-id="pip01-employee" data-sig-label="員工簽名"></div>
                     </div>
 
-                    <div class="text-[9.5px] text-slate-700 bg-slate-50 border border-slate-300 rounded px-2 py-1 flex flex-wrap justify-between gap-1">
-                        <span><strong>備註：</strong>員工簽名僅表示已收到及知悉本通知，不代表同意所有內容。員工如有不同意見，得另行提出書面陳述。</span>
-                        <span class="font-bold text-slate-900">公司留存：人事管理檔案。</span>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <td>
+                                <strong>備註：</strong>員工簽名僅表示已收到及知悉本通知，不代表同意所有內容。員工如有不同意見，得另行提出書面陳述。
+                                <span class="float-right font-bold text-slate-900">公司留存：人事管理檔案。</span>
+                            </td>
+                        </tr>
+                    </table>
 
                     <div class="print-page-footer hidden items-center justify-between pt-1 border-t border-slate-300 text-[9px] text-slate-600">
                         <span>機密等級：限店長、總監、督導、人資長｜嚴禁翻攝</span>
@@ -792,45 +804,67 @@
                     </table>
 
                     <div class="section-bar">四、證據附件清單與監視器影像備份管理（YouTube 非公開備份）</div>
-                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>訪談紀錄</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>工作要求紀錄</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>工作成果或錯誤紀錄</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]" checked><span>監視器原始影像及調閱紀錄</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>客訴或服務紀錄</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>其他相關資料</span></label>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <td colspan="5">
+                                <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-[10px]">
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>訪談紀錄</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>工作要求紀錄</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>工作成果或錯誤紀錄</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]" checked><span>監視器原始影像及調閱紀錄</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>客訴或服務紀錄</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>其他相關資料</span></label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th style="width:18%">影像來源</th>
+                            <th style="width:16%">調閱人</th>
+                            <th style="width:16%">調閱日期</th>
+                            <th style="width:24%">保存位置</th>
+                            <th style="width:26%">存取權限</th>
+                        </tr>
+                        <tr>
+                            <td><input type="text" id="yt-source" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                            <td><input type="text" id="yt-viewer" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                            <td><input type="date" id="yt-viewDate" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                            <td><input type="text" id="yt-location" value="YouTube 非公開備份" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                            <td><input type="text" id="yt-permission" value="限店長、總監、督導、人資長" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                        </tr>
+                        <tr>
+                            <td colspan="5" class="text-[9.5px] text-amber-900 bg-amber-50">
+                                影像資料應記錄來源、調閱人、調閱日期、保存位置及存取權限。不得任意公開或將與事件無關的私人影像納入考核。
+                            </td>
+                        </tr>
+                    </table>
 
-                    <div class="border border-slate-300 rounded p-1.5 bg-white space-y-1.5">
-                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[10px]">
-                            <div><label class="block font-semibold text-slate-600">影像來源</label><input type="text" id="yt-source" class="form-input text-[10px]"><div class="print-full-text"></div></div>
-                            <div><label class="block font-semibold text-slate-600">調閱人</label><input type="text" id="yt-viewer" class="form-input text-[10px]"><div class="print-full-text"></div></div>
-                            <div><label class="block font-semibold text-slate-600">調閱日期</label><input type="date" id="yt-viewDate" class="form-input text-[10px]"><div class="print-full-text"></div></div>
-                            <div><label class="block font-semibold text-slate-600">保存位置</label><input type="text" id="yt-location" value="YouTube 非公開備份" class="form-input text-[10px]"><div class="print-full-text"></div></div>
-                            <div><label class="block font-semibold text-slate-600">存取權限</label><input type="text" id="yt-permission" value="限店長、總監、督導、人資長" class="form-input text-[10px]"><div class="print-full-text"></div></div>
-                        </div>
-                        <div class="no-print flex flex-col sm:flex-row gap-1.5">
+                    <div class="no-print border border-slate-300 rounded p-1.5 bg-white space-y-1.5">
+                        <div class="flex flex-col sm:flex-row gap-1.5">
                             <input type="text" id="yt-url-input" placeholder="貼上 YouTube 備份網址或 11 碼影片 ID" class="form-input text-[10px] flex-1">
                             <button type="button" onclick="window.embedYoutubeEvidence()" class="px-2.5 py-1 bg-[#0F172A] hover:bg-slate-700 text-white text-[10px] font-semibold rounded shrink-0">載入預覽</button>
                             <button type="button" onclick="window.clearYoutubeEvidence()" class="px-2 py-1 bg-white border border-slate-300 text-slate-600 text-[10px] rounded shrink-0">清除</button>
                         </div>
-                        <div id="yt-preview-container" class="hidden no-print pt-1">
+                        <div id="yt-preview-container" class="hidden pt-1">
                             <div class="aspect-video w-full max-w-md mx-auto rounded overflow-hidden border border-slate-300 bg-black">
                                 <iframe id="yt-iframe" class="w-full h-full" src="" title="YouTube 佐證影像" frameborder="0" allowfullscreen></iframe>
                             </div>
                             <p id="yt-url-print-note" class="text-[9.5px] text-slate-500 text-center mt-0.5 font-mono"></p>
                         </div>
-                        <p class="text-[9.5px] text-amber-900 bg-amber-50 border border-amber-200 rounded px-2 py-0.5">
-                            影像資料應記錄來源、調閱人、調閱日期、保存位置及存取權限。不得任意公開或將與事件無關的私人影像納入考核。
-                        </p>
                     </div>
 
                     <div class="section-bar">五、歷史資料確認</div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-1.5 text-[10px]">
-                        <div><label class="block font-semibold text-slate-700">主管整理意見</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">員工補充或異議</label><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">人資審查意見</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:33.3%">主管整理意見</th>
+                            <th style="width:33.3%">員工補充或異議</th>
+                            <th style="width:33.4%">人資審查意見</th>
+                        </tr>
+                        <tr>
+                            <td><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <td><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <td><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                        </tr>
+                    </table>
 
                     <div class="sig-grid-box grid-cols-2 sm:grid-cols-5">
                         <div class="sig-slot" data-sig-id="pip02-manager" data-sig-label="店長簽名"></div>
@@ -863,28 +897,32 @@
                     </div>
 
                     <div class="section-bar">一、改善基本資料</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
-                        <div><span class="block text-slate-500">個案編號</span><div class="auto-bound-field w-full bind-caseId font-mono"></div></div>
-                        <div><span class="block text-slate-500">員工姓名</span><div class="auto-bound-field w-full bind-empName"></div></div>
-                        <div><span class="block text-slate-500">職務</span><div class="auto-bound-field w-full bind-role"></div></div>
-                        <div><span class="block text-slate-500">門市</span><div class="auto-bound-field w-full bind-store"></div></div>
-                        <div><span class="block text-slate-500">計畫啟動日</span><div class="auto-bound-field w-full bind-startDate font-mono"></div></div>
-                        <div><span class="block text-slate-500">改善截止日</span><div class="auto-bound-field w-full bind-endDate font-mono text-[#B45309]"></div></div>
-                        <div><span class="block text-slate-500">改善期間</span><div class="auto-bound-field w-full">30日</div></div>
-                        <div><span class="block text-slate-500">負責主管</span><div class="auto-bound-field w-full bind-managerName"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:11%">個案編號</th><td style="width:14%" class="font-mono font-bold bind-caseId"></td>
+                            <th style="width:11%">員工姓名</th><td style="width:14%" class="font-bold bind-empName"></td>
+                            <th style="width:11%">職務</th><td style="width:14%" class="font-bold bind-role"></td>
+                            <th style="width:11%">門市</th><td style="width:14%" class="bind-store"></td>
+                        </tr>
+                        <tr>
+                            <th>計畫啟動日</th><td class="font-mono bind-startDate"></td>
+                            <th>改善截止日</th><td class="font-mono font-bold text-[#B45309] bind-endDate"></td>
+                            <th>改善期間</th><td class="font-bold">30日</td>
+                            <th>負責主管</th><td class="bind-managerName"></td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">二、改善項目設定（每一項均須填寫實際事實、標準與驗證方式，不可僅填主觀描述）</div>
                     <table class="official-table">
                         <thead>
                             <tr>
-                                <th style="width:12%">改善項目</th>
-                                <th style="width:20%">現況及具體事實</th>
-                                <th style="width:20%">預期達成標準</th>
+                                <th style="width:11%">改善項目</th>
+                                <th style="width:19%">現況及具體事實</th>
+                                <th style="width:19%">預期達成標準</th>
                                 <th style="width:14%">觀察計算方式</th>
-                                <th style="width:14%">員工改善行動</th>
-                                <th style="width:12%">公司提供協助</th>
-                                <th style="width:8%">完成期限</th>
+                                <th style="width:15%">員工改善行動</th>
+                                <th style="width:13%">公司提供協助</th>
+                                <th style="width:9%">完成期限</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -955,8 +993,8 @@
                             <td style="width:36%"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
                         </tr>
                         <tr>
-                            <th style="width:14%">特殊情況及不可歸責因素</th>
-                            <td colspan="3" style="width:86%"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <th>特殊情況及不可歸責因素</th>
+                            <td colspan="3"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
                         </tr>
                     </table>
 
@@ -1004,25 +1042,27 @@
                         <span>一、基本資料</span>
                         <span id="pip04-week-status" class="text-[10px] text-amber-300 font-normal">目前檢視：第 1 週</span>
                     </div>
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
-                        <div><span class="block text-slate-500">個案編號</span><div class="auto-bound-field w-full bind-caseId font-mono"></div></div>
-                        <div><span class="block text-slate-500">員工姓名</span><div class="auto-bound-field w-full bind-empName"></div></div>
-                        <div>
-                            <label class="block font-medium text-slate-600">追蹤週次</label>
-                            <select id="pip04-weekSelect" onchange="window.handlePip04WeekChange(this.value)" class="form-input text-[10px] py-0.5 font-bold text-[#B45309]">
-                                <option value="第 1 週">第 1 週</option><option value="第 2 週">第 2 週</option><option value="第 3 週">第 3 週</option>
-                                <option value="第 4 週">第 4 週</option><option value="第 5 週">第 5 週</option><option value="第 6 週">第 6 週</option>
-                                <option value="第 7 週">第 7 週</option><option value="第 8 週">第 8 週</option>
-                            </select>
-                            <div class="print-full-text"></div>
-                        </div>
-                        <div>
-                            <label class="block font-medium text-slate-600">追蹤日期</label>
-                            <input type="date" id="pip04-trackDate" onchange="window.handlePip04DateChange(this.value)" oninput="window.handlePip04DateChange(this.value)" class="form-input text-[10px] py-0.5">
-                            <div class="print-full-text"></div>
-                        </div>
-                        <div><span class="block text-slate-500">追蹤主管</span><div class="auto-bound-field w-full bind-managerName"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:10%">個案編號</th><td style="width:12%" class="font-mono font-bold bind-caseId"></td>
+                            <th style="width:10%">員工姓名</th><td style="width:11%" class="font-bold bind-empName"></td>
+                            <th style="width:10%">追蹤週次</th>
+                            <td style="width:12%">
+                                <select id="pip04-weekSelect" onchange="window.handlePip04WeekChange(this.value)" class="form-input text-[10px] py-0.5 font-bold text-[#B45309]">
+                                    <option value="第 1 週">第 1 週</option><option value="第 2 週">第 2 週</option><option value="第 3 週">第 3 週</option>
+                                    <option value="第 4 週">第 4 週</option><option value="第 5 週">第 5 週</option><option value="第 6 週">第 6 週</option>
+                                    <option value="第 7 週">第 7 週</option><option value="第 8 週">第 8 週</option>
+                                </select>
+                                <div class="print-full-text"></div>
+                            </td>
+                            <th style="width:10%">追蹤日期</th>
+                            <td style="width:12%">
+                                <input type="date" id="pip04-trackDate" onchange="window.handlePip04DateChange(this.value)" oninput="window.handlePip04DateChange(this.value)" class="form-input text-[10px] py-0.5">
+                                <div class="print-full-text"></div>
+                            </td>
+                            <th style="width:6%">主管</th><td style="width:7%" class="bind-managerName"></td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">二、每週改善檢核</div>
                     <table class="official-table">
@@ -1068,23 +1108,45 @@
                     </table>
 
                     <div class="section-bar">三、本週具體改善情況</div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[10px]">
-                        <div><label class="block font-semibold text-slate-700">已改善事項</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">尚未改善事項</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">新增事件</label><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">主管提供的協助</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">員工提出的困難</label><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">下週改善要求</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:15%">已改善事項</th>
+                            <td style="width:35%"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <th style="width:15%">尚未改善事項</th>
+                            <td style="width:35%"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                        </tr>
+                        <tr>
+                            <th>新增事件</th>
+                            <td><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <th>主管提供的協助</th>
+                            <td><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                        </tr>
+                        <tr>
+                            <th>員工提出的困難</th>
+                            <td><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <th>下週改善要求</th>
+                            <td><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">四、追蹤結果</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>持續原改善計畫</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>提供額外訓練</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>調整改善方法</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>提請人資協助</span></label>
-                    </div>
-                    <div><label class="block text-[10px] font-semibold text-slate-700">人資備註</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:15%">追蹤處置選項</th>
+                            <td style="width:85%">
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px]">
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>持續原改善計畫</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>提供額外訓練</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>調整改善方法</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>提請人資協助</span></label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>人資備註</th>
+                            <td><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                        </tr>
+                    </table>
 
                     <div class="sig-grid-box grid-cols-2 sm:grid-cols-5">
                         <div class="sig-slot" data-sig-id="pip04-manager" data-sig-label="店長簽名"></div>
@@ -1117,54 +1179,82 @@
                     </div>
 
                     <div class="section-bar">一、面談資料</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
-                        <div><span class="block text-slate-500">個案編號</span><div class="auto-bound-field w-full bind-caseId font-mono"></div></div>
-                        <div><span class="block text-slate-500">員工姓名</span><div class="auto-bound-field w-full bind-empName"></div></div>
-                        <div><label class="block font-medium text-slate-600">面談日期</label><input type="date" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></div>
-                        <div><label class="block font-medium text-slate-600">面談時間</label><input type="time" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></div>
-                        <div><label class="block font-medium text-slate-600">面談地點</label><input type="text" value="不老松中清店" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></div>
-                        <div><span class="block text-slate-500">主持人</span><div class="auto-bound-field w-full bind-managerName"></div></div>
-                        <div class="col-span-2"><label class="block font-medium text-slate-600">其他出席人員</label><input type="text" placeholder="總監、督導、人資專員、見證人等" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:11%">個案編號</th><td style="width:14%" class="font-mono font-bold bind-caseId"></td>
+                            <th style="width:11%">員工姓名</th><td style="width:14%" class="font-bold bind-empName"></td>
+                            <th style="width:11%">面談日期</th><td style="width:14%"><input type="date" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></td>
+                            <th style="width:11%">面談時間</th><td style="width:14%"><input type="time" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></td>
+                        </tr>
+                        <tr>
+                            <th>面談地點</th><td><input type="text" value="不老松中清店" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></td>
+                            <th>主持人</th><td class="font-bold bind-managerName"></td>
+                            <th>其他出席人員</th><td colspan="3"><input type="text" placeholder="總監、督導、人資專員、見證人等" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">二、面談目的</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>初次改善說明</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>每週改善追蹤</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>階段評估</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>改善未達標說明</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>員工提出異議</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>跨店職務討論</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>最終評估</span></label>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <td>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px]">
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>初次改善說明</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>每週改善追蹤</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>階段評估</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>改善未達標說明</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>員工提出異議</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>跨店職務討論</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>最終評估</span></label>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">三、面談內容</div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[10px]">
-                        <div><label class="block font-semibold text-slate-700">主管提出的具體事項</label><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">相關事實及佐證</label><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">員工對事件的說明</label><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div>
-                            <label class="block font-semibold text-slate-700">員工是否認同相關事實</label>
-                            <div class="flex gap-1.5">
-                                <select class="form-input text-[10px] w-28 shrink-0">
-                                    <option value="認同">認同</option>
-                                    <option value="部分認同">部分認同</option>
-                                    <option value="不認同">不認同</option>
-                                </select>
-                                <textarea rows="1" placeholder="認同或不認同說明" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea>
-                            </div>
-                            <div class="print-full-text"></div>
-                        </div>
-                        <div><label class="block font-semibold text-slate-700">員工提出的困難或原因</label><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">雙方討論的改善方法</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div class="md:col-span-2"><label class="block font-semibold text-slate-700">後續執行期限</label><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:16%">主管提出的具體事項</th>
+                            <td style="width:34%"><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <th style="width:16%">相關事實及佐證</th>
+                            <td style="width:34%"><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></td>
+                        </tr>
+                        <tr>
+                            <th>員工對事件的說明</th>
+                            <td><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <th>員工是否認同相關事實</th>
+                            <td>
+                                <div class="flex gap-1.5">
+                                    <select class="form-input text-[10px] w-24 shrink-0">
+                                        <option value="認同">認同</option>
+                                        <option value="部分認同">部分認同</option>
+                                        <option value="不認同">不認同</option>
+                                    </select>
+                                    <textarea rows="1" placeholder="認同或不認同說明" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea>
+                                </div>
+                                <div class="print-full-text"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>員工提出的困難或原因</th>
+                            <td><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <th>雙方討論的改善方法</th>
+                            <td><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                        </tr>
+                        <tr>
+                            <th>後續執行期限</th>
+                            <td colspan="3"><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">四、員工意見及補充（員工可自由提出說明，不因不同意主管評估而直接認定不配合）</div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-1.5 text-[10px]">
-                        <div class="md:col-span-2"><label class="block font-semibold text-slate-700">員工補充</label><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">附件</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:16%">員工補充</th>
+                            <td style="width:50%"><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <th style="width:10%">附件</th>
+                            <td style="width:24%"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                        </tr>
+                    </table>
 
                     <div class="sig-grid-box grid-cols-2 sm:grid-cols-5">
                         <div class="sig-slot" data-sig-id="pip05-host" data-sig-label="主持人簽名"></div>
@@ -1174,9 +1264,11 @@
                         <div class="sig-slot" data-sig-id="pip05-employee" data-sig-label="員工簽名"></div>
                     </div>
 
-                    <p class="text-[9.5px] text-slate-600 bg-slate-50 border border-slate-300 rounded px-2 py-1">
-                        <strong>備註：</strong>簽名僅表示參與或收悉，不代表對所有內容均無異議。
-                    </p>
+                    <table class="official-table">
+                        <tr>
+                            <td><strong>備註：</strong>簽名僅表示參與或收悉，不代表對所有內容均無異議。</td>
+                        </tr>
+                    </table>
 
                     <div class="print-page-footer hidden items-center justify-between pt-1 border-t border-slate-300 text-[9px] text-slate-600">
                         <span>機密等級：限店長、總監、督導、人資長｜嚴禁翻攝</span>
@@ -1201,21 +1293,23 @@
                     </div>
 
                     <div class="section-bar">一、評估基本資料</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
-                        <div><span class="block text-slate-500">個案編號</span><div class="auto-bound-field w-full bind-caseId font-mono"></div></div>
-                        <div><span class="block text-slate-500">員工姓名</span><div class="auto-bound-field w-full bind-empName"></div></div>
-                        <div><label class="block font-medium text-slate-600">評估日期</label><input type="date" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></div>
-                        <div>
-                            <label class="block font-medium text-slate-600">評估階段</label>
-                            <select class="form-input text-[10px] py-0.5 font-bold text-[#B45309]">
-                                <option value="第15日">第15日</option>
-                                <option value="第30日">第30日</option>
-                                <option value="第45日">第45日</option>
-                                <option value="第55日">第55日</option>
-                            </select>
-                            <div class="print-full-text"></div>
-                        </div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:11%">個案編號</th><td style="width:14%" class="font-mono font-bold bind-caseId"></td>
+                            <th style="width:11%">員工姓名</th><td style="width:14%" class="font-bold bind-empName"></td>
+                            <th style="width:11%">評估日期</th><td style="width:14%"><input type="date" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></td>
+                            <th style="width:11%">評估階段</th>
+                            <td style="width:14%">
+                                <select class="form-input text-[10px] py-0.5 font-bold text-[#B45309]">
+                                    <option value="第15日">第15日</option>
+                                    <option value="第30日">第30日</option>
+                                    <option value="第45日">第45日</option>
+                                    <option value="第55日">第55日</option>
+                                </select>
+                                <div class="print-full-text"></div>
+                            </td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">二、改善成果評估</div>
                     <table class="official-table">
@@ -1261,27 +1355,44 @@
                     </table>
 
                     <div class="section-bar">三、改善趨勢</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>持續改善</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>改善幅度有限</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>沒有明顯改善</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>出現反覆情況</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已符合工作要求</span></label>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-1.5 text-[10px]">
-                        <div><label class="block font-semibold text-slate-700">具體事實</label><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">員工陳述</label><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">主管評估</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <td colspan="3">
+                                <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[10px]">
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>持續改善</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>改善幅度有限</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>沒有明顯改善</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>出現反覆情況</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已符合工作要求</span></label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th style="width:33.3%">具體事實</th>
+                            <th style="width:33.3%">員工陳述</th>
+                            <th style="width:33.4%">主管評估</th>
+                        </tr>
+                        <tr>
+                            <td><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <td><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <td><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">四、下一階段處理建議</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>繼續改善計畫</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>調整輔導方式</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>增加教育訓練</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>評估其他職務</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>提請人資審查</span></label>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <td>
+                                <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[10px]">
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>繼續改善計畫</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>調整輔導方式</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>增加教育訓練</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>評估其他職務</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>提請人資審查</span></label>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">五、簽核</div>
                     <div class="sig-grid-box grid-cols-2 sm:grid-cols-5">
@@ -1315,14 +1426,18 @@
                     </div>
 
                     <div class="section-bar">一、個案資料</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
-                        <div><span class="block text-slate-500">個案編號</span><div class="auto-bound-field w-full bind-caseId font-mono"></div></div>
-                        <div><span class="block text-slate-500">員工姓名</span><div class="auto-bound-field w-full bind-empName"></div></div>
-                        <div><span class="block text-slate-500">原任職門市</span><div class="auto-bound-field w-full bind-store"></div></div>
-                        <div><span class="block text-slate-500">原任職務</span><div class="auto-bound-field w-full bind-role"></div></div>
-                        <div><span class="block text-slate-500">到職日期</span><div class="auto-bound-field w-full bind-hireDate font-mono"></div></div>
-                        <div><label class="block font-medium text-slate-600">原職務改善結果</label><input type="text" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:14%">個案編號</th><td style="width:19%" class="font-mono font-bold bind-caseId"></td>
+                            <th style="width:14%">員工姓名</th><td style="width:19%" class="font-bold bind-empName"></td>
+                            <th style="width:14%">原任職門市</th><td style="width:20%" class="bind-store"></td>
+                        </tr>
+                        <tr>
+                            <th>原任職務</th><td class="font-bold bind-role"></td>
+                            <th>到職日期</th><td class="font-mono bind-hireDate"></td>
+                            <th>原職務改善結果</th><td><input type="text" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar flex items-center justify-between">
                         <span>二、其他職務評估</span>
@@ -1350,42 +1465,69 @@
                     </table>
 
                     <div class="section-bar">三、調動五原則檢核（依勞基法第10條之1逐項評估）</div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[10px]">
-                        <div><label class="block font-semibold text-slate-700">1. 企業經營必要性：</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">2. 是否涉及工資及其他勞動條件不利變更：</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">3. 員工是否具備新職務所需能力：</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">4. 工作地點及交通距離，是否需要提供協助：</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div class="sm:col-span-2"><label class="block font-semibold text-slate-700">5. 是否考量員工及家庭生活利益：</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:22%">1. 企業經營必要性</th>
+                            <td style="width:28%"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <th style="width:22%">2. 工資及勞動條件是否不利變更</th>
+                            <td style="width:28%"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                        </tr>
+                        <tr>
+                            <th>3. 是否具備新職務所需能力</th>
+                            <td><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <th>4. 地點及交通距離是否需協助</th>
+                            <td><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                        </tr>
+                        <tr>
+                            <th>5. 是否考量員工及家庭生活利益</th>
+                            <td colspan="3"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">四、調動方案</div>
-                    <div class="grid grid-cols-3 gap-1.5 text-[10px]">
-                        <div><label class="block font-medium text-slate-600">預定調動門市</label><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></div>
-                        <div><label class="block font-medium text-slate-600">預定工作職務</label><select class="form-input text-[10px]"><option value="一般員工">一般員工</option><option value="主管">主管</option></select><div class="print-full-text"></div></div>
-                        <div><label class="block font-medium text-slate-600">預定生效日期</label><input type="date" class="form-input text-[10px]"><div class="print-full-text"></div></div>
-                        <div><label class="block font-medium text-slate-600">工作內容</label><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></div>
-                        <div><label class="block font-medium text-slate-600">薪資及津貼</label><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></div>
-                        <div><label class="block font-medium text-slate-600">工作時間</label><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></div>
-                        <div><label class="block font-medium text-slate-600">交通協助</label><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></div>
-                        <div><label class="block font-medium text-slate-600">教育訓練</label><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></div>
-                        <div><label class="block font-medium text-slate-600">其他勞動條件</label><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:14%">預定調動門市</th><td style="width:19%"><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                            <th style="width:14%">預定工作職務</th><td style="width:19%"><select class="form-input text-[10px]"><option value="一般員工">一般員工</option><option value="主管">主管</option></select><div class="print-full-text"></div></td>
+                            <th style="width:14%">預定生效日期</th><td style="width:20%"><input type="date" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                        </tr>
+                        <tr>
+                            <th>工作內容</th><td><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                            <th>薪資及津貼</th><td><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                            <th>工作時間</th><td><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                        </tr>
+                        <tr>
+                            <th>交通協助</th><td><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                            <th>教育訓練</th><td><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                            <th>其他勞動條件</th><td><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">五、員工意見</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>願意接受</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>希望進一步協商</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>有交通或家庭因素考量</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>不同意</span></label>
-                        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>其他</span></label>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[10px]">
-                        <div><label class="block font-semibold text-slate-700">員工說明</label><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></div>
-                        <div><label class="block font-semibold text-slate-700">公司回應</label><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></div>
-                    </div>
-                    <p class="text-[9.5px] text-red-900 bg-red-50 border border-red-200 rounded px-2 py-0.5">
-                        注意：本表不是員工同意調動的替代文件，也不能取代法定調動五原則。若調動涉及契約變更或依法需要雙方合意的事項，應另行辦理。
-                    </p>
+                    <table class="official-table">
+                        <tr>
+                            <td colspan="4">
+                                <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[10px]">
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>願意接受</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>希望進一步協商</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>有交通或家庭因素考量</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>不同意</span></label>
+                                    <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>其他</span></label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th style="width:14%">員工說明</th>
+                            <td style="width:36%"><textarea rows="1" class="form-input auto-grow-area evidence-narrative text-[10px]"></textarea><div class="print-full-text"></div></td>
+                            <th style="width:14%">公司回應</th>
+                            <td style="width:36%"><textarea rows="1" class="form-input auto-grow-area text-[10px]"></textarea><div class="print-full-text"></div></td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" class="text-[9.5px] text-red-900 bg-red-50">
+                                注意：本表不是員工同意調動的替代文件，也不能取代法定調動五原則。若調動涉及契約變更或依法需要雙方合意的事項，應另行辦理。
+                            </td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">六、調動審查</div>
                     <div class="sig-grid-box grid-cols-2 sm:grid-cols-5">
@@ -1419,15 +1561,20 @@
                     </div>
 
                     <div class="section-bar">一、基本資料</div>
-                    <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 p-1.5 bg-slate-50 rounded border border-slate-300 text-[10px]">
-                        <div><span class="block text-slate-500">個案編號</span><div class="auto-bound-field w-full bind-caseId font-mono"></div></div>
-                        <div><span class="block text-slate-500">員工姓名</span><div class="auto-bound-field w-full bind-empName"></div></div>
-                        <div><span class="block text-slate-500">原任職門市</span><div class="auto-bound-field w-full bind-store"></div></div>
-                        <div><span class="block text-slate-500">原任職務</span><div class="auto-bound-field w-full bind-role"></div></div>
-                        <div><span class="block text-slate-500">啟動日期</span><div class="auto-bound-field w-full bind-startDate font-mono"></div></div>
-                        <div><span class="block text-slate-500">結束日期</span><div class="auto-bound-field w-full bind-endDate font-mono"></div></div>
-                        <div><label class="block font-medium text-slate-600">實際天數</label><input type="text" value="30日" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:11%">個案編號</th><td style="width:14%" class="font-mono font-bold bind-caseId"></td>
+                            <th style="width:11%">員工姓名</th><td style="width:14%" class="font-bold bind-empName"></td>
+                            <th style="width:11%">原任職門市</th><td style="width:14%" class="bind-store"></td>
+                            <th style="width:11%">原任職務</th><td style="width:14%" class="font-bold bind-role"></td>
+                        </tr>
+                        <tr>
+                            <th>啟動日期</th><td class="font-mono bind-startDate"></td>
+                            <th>結束日期</th><td class="font-mono bind-endDate"></td>
+                            <th>實際天數</th><td><input type="text" value="30日" class="form-input text-[10px] py-0.5"><div class="print-full-text"></div></td>
+                            <th>直屬主管</th><td class="bind-managerName"></td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">二、最終改善成果</div>
                     <table class="official-table">
@@ -1468,67 +1615,87 @@
                     </table>
 
                     <div class="section-bar">三、改善過程確認</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1 p-1.5 bg-slate-50 rounded border border-slate-300 text-[9.5px]">
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已正式通知員工</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已提供改善標準</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已提供合理改善期間</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已提供必要工作協助</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已進行定期面談</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已提供員工陳述機會</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已完成客觀事實紀錄</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已進行階段性評估</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已檢查其他適任職務</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已完成相關證據審查</span></label>
-                    </div>
-                    <div class="flex items-center gap-2 text-[10px]">
-                        <label class="font-semibold text-slate-700 shrink-0">未完成項目及原因：</label>
-                        <input type="text" class="form-input text-[10px]">
-                        <div class="print-full-text"></div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <td colspan="2">
+                                <div class="grid grid-cols-2 sm:grid-cols-5 gap-1 text-[9.5px]">
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已正式通知員工</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已提供改善標準</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已提供合理改善期間</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已提供必要工作協助</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已進行定期面談</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已提供員工陳述機會</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已完成客觀事實紀錄</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已進行階段性評估</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已檢查其他適任職務</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>已完成相關證據審查</span></label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th style="width:18%">未完成項目及原因</th>
+                            <td style="width:82%"><input type="text" class="form-input text-[10px]"><div class="print-full-text"></div></td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">四、最終處置建議</div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 p-1.5 bg-slate-50 rounded border border-slate-300 text-[9.5px]">
-                        <label class="flex items-start gap-1.5 cursor-pointer"><input type="radio" name="pip08-decision" value="A" class="mt-0.5 text-[#B45309]"><span><strong>A.</strong> 改善完成，留任原職務。</span></label>
-                        <label class="flex items-start gap-1.5 cursor-pointer"><input type="radio" name="pip08-decision" value="B" class="mt-0.5 text-[#B45309]"><span><strong>B.</strong> 原職務未達要求，評估其他適任職務或跨店調動。</span></label>
-                        <label class="flex items-start gap-1.5 cursor-pointer sm:col-span-2"><input type="radio" name="pip08-decision" value="C" class="mt-0.5 text-[#B45309]"><span><strong>C.</strong> 經完整改善、輔導及合理安置評估後，仍可能無法勝任工作，提請人資及法律專業人員審查是否符合勞基法第11條第5款。</span></label>
-                        <div class="flex items-center gap-1.5 sm:col-span-2">
-                            <label class="flex items-center gap-1.5 cursor-pointer shrink-0"><input type="radio" name="pip08-decision" value="D" class="text-[#B45309]"><span><strong>D.</strong> 其他：</span></label>
-                            <input type="text" class="form-input text-[10px]">
-                            <div class="print-full-text"></div>
-                        </div>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <td style="width:50%"><label class="flex items-start gap-1.5 cursor-pointer"><input type="radio" name="pip08-decision" value="A" class="mt-0.5 text-[#B45309]"><span><strong>A.</strong> 改善完成，留任原職務。</span></label></td>
+                            <td style="width:50%"><label class="flex items-start gap-1.5 cursor-pointer"><input type="radio" name="pip08-decision" value="B" class="mt-0.5 text-[#B45309]"><span><strong>B.</strong> 原職務未達要求，評估其他適任職務或跨店調動。</span></label></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><label class="flex items-start gap-1.5 cursor-pointer"><input type="radio" name="pip08-decision" value="C" class="mt-0.5 text-[#B45309]"><span><strong>C.</strong> 經完整改善、輔導及合理安置評估後，仍可能無法勝任工作，提請人資及法律專業人員審查是否符合勞基法第11條第5款。</span></label></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">
+                                <div class="flex items-center gap-1.5">
+                                    <label class="flex items-center gap-1.5 cursor-pointer shrink-0"><input type="radio" name="pip08-decision" value="D" class="text-[#B45309]"><span><strong>D.</strong> 其他：</span></label>
+                                    <input type="text" class="form-input text-[10px]">
+                                    <div class="print-full-text"></div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
 
-                    <div class="border border-red-300 rounded p-1.5 bg-red-50/30 space-y-1">
-                        <div class="flex items-center justify-between flex-wrap gap-1">
-                            <h3 class="text-[10.5px] font-bold text-red-900">五、資遣法律審查專區</h3>
-                            <span class="text-[9.5px] font-semibold text-red-800 bg-red-100 px-1.5 py-0 rounded">本區只有在公司擬依勞基法第11條等法定事由終止契約時填寫</span>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-[9.5px]">
-                            <div><label class="block font-semibold text-slate-700">法定終止事由及具體事實</label><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></div>
-                            <div><label class="block font-semibold text-slate-700">客觀不能勝任的證據</label><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></div>
-                            <div><label class="block font-semibold text-slate-700">已採取的改善措施</label><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></div>
-                            <div><label class="block font-semibold text-slate-700">改善結果及員工陳述</label><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></div>
-                            <div><label class="block font-semibold text-slate-700">是否已評估教育訓練及其他合理職務</label><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></div>
-                            <div><label class="block font-semibold text-slate-700">是否有適當工作可供安置</label><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></div>
-                            <div><label class="block font-semibold text-slate-700">為何其他合理措施仍不足</label><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></div>
-                            <div><label class="block font-semibold text-slate-700">是否涉及職災/懷孕/育嬰/申訴等特別保護</label><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></div>
-                            <div><label class="block font-semibold text-slate-700">是否完成律師或勞資專業審查</label><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></div>
-                        </div>
-                    </div>
+                    <div class="section-bar">五、資遣法律審查專區（本區只有在公司擬依勞基法第11條等法定事由終止契約時填寫）</div>
+                    <table class="official-table">
+                        <tr>
+                            <th style="width:16%">法定終止事由</th><td style="width:17%"><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></td>
+                            <th style="width:16%">客觀不能勝任證據</th><td style="width:17%"><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></td>
+                            <th style="width:17%">已採取改善措施</th><td style="width:17%"><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></td>
+                        </tr>
+                        <tr>
+                            <th>改善結果及陳述</th><td><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></td>
+                            <th>已評估訓練及職務</th><td><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></td>
+                            <th>是否有適當工作安置</th><td><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></td>
+                        </tr>
+                        <tr>
+                            <th>其他措施仍不足原因</th><td><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></td>
+                            <th>有無特別保護情形</th><td><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></td>
+                            <th>律師或勞資審查</th><td><input type="text" class="form-input text-[9.5px]"><div class="print-full-text"></div></td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">六、資遣程序檢核</div>
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-1 p-1.5 bg-slate-50 rounded border border-slate-300 text-[9.5px]">
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>確認法定終止事由</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>確認工作年資</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>確認新舊制資遣費適用情形</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>計算預告期間或預告工資</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>確認資遣通報期限及完成日期</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>確認謀職假權益</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>確認工資、未休特休及其他應付款項</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>確認資遣費給付期限</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>準備服務證明書及離職相關文件</span></label>
-                        <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>完成設備、財物及工作交接</span></label>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <td>
+                                <div class="grid grid-cols-2 sm:grid-cols-5 gap-1 text-[9.5px]">
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>確認法定終止事由</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>確認工作年資</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>確認新舊制資遣費適用情形</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>計算預告期間或預告工資</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>確認資遣通報期限及完成日期</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>確認謀職假權益</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>確認工資、未休特休及其他應付款項</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>確認資遣費給付期限</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>準備服務證明書及離職相關文件</span></label>
+                                    <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="rounded text-[#B45309]"><span>完成設備、財物及工作交接</span></label>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar flex items-center justify-between">
                         <span>七、最終簽核</span>
@@ -1578,9 +1745,13 @@
                             <tr><td data-label="職務" class="font-bold text-center">主管</td><td data-label="建議評估方向">人員管理、營運執行、問題處理、團隊協作與門市督導</td></tr>
                         </tbody>
                     </table>
-                    <p class="text-[10px] text-slate-800 bg-slate-50 border border-slate-300 rounded px-2 py-1">
-                        <strong>指標要件：</strong>明確的工作要求、可衡量的成果、合理的達成期限、可取得的佐證、員工可以理解的改善方式。<strong>不可將員工依法請假、拒絕違法指示或依法提出申訴，直接視為績效不佳。</strong>
-                    </p>
+                    <table class="official-table">
+                        <tr>
+                            <td>
+                                <strong>指標要件：</strong>明確的工作要求、可衡量的成果、合理的達成期限、可取得的佐證、員工可以理解的改善方式。<strong>不可將員工依法請假、拒絕違法指示或依法提出申訴，直接視為績效不佳。</strong>
+                            </td>
+                        </tr>
+                    </table>
 
                     <div class="section-bar">附錄 B｜文件簽核權限（店長提案 / 總監審核 / 督導審核 / 人資審核）</div>
                     <table class="official-table text-center">
@@ -1600,22 +1771,24 @@
                     </table>
 
                     <div class="section-bar">附錄 C｜制度管理十項鐵律（左邊 1 至 5｜右邊 6 至 10）</div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] leading-snug text-slate-800">
-                        <ol class="list-decimal pl-5 space-y-1 border border-slate-300 rounded p-2 bg-slate-50/60">
-                            <li>所有文件均須使用實際製作日期，歷史事件不得倒填為正式警告。</li>
-                            <li>不得任意修改原始影像及原始紀錄；影像調閱須記錄來源、調閱人、日期、保存位置及存取權限，不得將無關私人影像納入考核。</li>
-                            <li>員工有提出意見及補充證據的權利，不得因員工不同意主管評估或拒絕簽署內容而直接認定不配合。</li>
-                            <li>不得在改善期間任意更改標準；若因職務或營運情況必須調整，應書面說明並通知員工。</li>
-                            <li>不得將員工依法請假、拒絕違法指示或依法提出申訴，直接視為績效不佳或給予不利處分。</li>
-                        </ol>
-                        <ol start="6" class="list-decimal pl-5 space-y-1 border border-slate-300 rounded p-2 bg-slate-50/60">
-                            <li>不得將PIP作為預先決定資遣的工具；所有個案均須由督導、總監與人資進行獨立審查。</li>
-                            <li>各職務應依工作內容個別制定評估指標，不得使用完全相同的KPI評估所有員工。</li>
-                            <li>跨店調動須逐案確認調動五原則（依勞基法第10條之1），且本評估表不得取代法定程序或契約變更合意。</li>
-                            <li>終止勞動契約必須確認法定事由（如勞基法第11條第5款）及相關法定程序，並完成勞資審查與無特別保護情形確認。</li>
-                            <li>制度生效日期經公司核准後另行公告，由不老松總部／人資管理，版本為V1.5。</li>
-                        </ol>
-                    </div>
+                    <table class="official-table">
+                        <tr>
+                            <td style="width:50%">
+                                1. 所有文件均須使用實際製作日期，歷史事件不得倒填為正式警告。<br>
+                                2. 不得任意修改原始影像及原始紀錄；影像調閱須記錄來源、調閱人、日期、保存位置及存取權限，不得將無關私人影像納入考核。<br>
+                                3. 員工有提出意見及補充證據的權利，不得因員工不同意主管評估或拒絕簽署內容而直接認定不配合。<br>
+                                4. 不得在改善期間任意更改標準；若因職務或營運情況必須調整，應書面說明並通知員工。<br>
+                                5. 不得將員工依法請假、拒絕違法指示或依法提出申訴，直接視為績效不佳或給予不利處分。
+                            </td>
+                            <td style="width:50%">
+                                6. 不得將PIP作為預先決定資遣的工具；所有個案均須由督導、總監與人資進行獨立審查。<br>
+                                7. 各職務應依工作內容個別制定評估指標，不得使用完全相同的KPI評估所有員工。<br>
+                                8. 跨店調動須逐案確認調動五原則（依勞基法第10條之1），且本評估表不得取代法定程序或契約變更合意。<br>
+                                9. 終止勞動契約必須確認法定事由（如勞基法第11條第5款）及相關法定程序，並完成勞資審查與無特別保護情形確認。<br>
+                                10. 制度生效日期經公司核准後另行公告，由不老松總部／人資管理，版本為V1.5。
+                            </td>
+                        </tr>
+                    </table>
 
                     <div class="pt-1 text-[9.5px] text-slate-600 flex flex-wrap justify-between gap-2 border-t border-slate-200">
                         <span><strong>制度生效日期：</strong>經公司核准後另行公告。</span>
@@ -1768,6 +1941,8 @@
         let currentPip04Week = "第 1 週";
         let activeSigSlotId = "";
         let activeSigLabel = "";
+        let expandedTreeNodes = {};
+
         function calcPlusDays(isoDate, days) {
             if (!isoDate) return "";
             const d = new Date(isoDate);
@@ -1886,51 +2061,6 @@
                 statusBadge.textContent = `目前檢視：${currentPip04Week}${newDate ? `（${newDate}）` : ""}`;
             }
             pip04WeeklyStore[currentPip04Week] = captureCurrentPip04Snapshot();
-            syncPrintTextBlocks();
-        };
-
-        window.handleNotifyDateChange = function (newDate) {
-            if (!newDate) return;
-            const masterStartInput = document.getElementById("mp-startDate");
-            if (masterStartInput) masterStartInput.value = newDate;
-
-            const endDate = calcPlus30Days(newDate);
-            const rocStartDate = toRocDateString(newDate);
-            document.querySelectorAll(".bind-startDate").forEach((el) => (el.textContent = newDate));
-            document.querySelectorAll(".bind-rocStartDate").forEach((el) => (el.textContent = rocStartDate));
-            document.querySelectorAll(".bind-endDate").forEach((el) => (el.textContent = endDate || "—"));
-            syncPip04DateWithWeek(currentPip04Week, true);
-            syncPrintTextBlocks();
-        };
-
-        window.handleMasterProfileChange = function () {
-            const caseId = document.getElementById("mp-caseId").value.trim() || "PIP-2026-001";
-            const empName = document.getElementById("mp-empName").value.trim();
-            const empId = document.getElementById("mp-empId").value.trim();
-            const store = document.getElementById("mp-store").value.trim() || "不老松中清店";
-            const role = document.getElementById("mp-role").value;
-            const hireDate = document.getElementById("mp-hireDate").value;
-            const managerName = document.getElementById("mp-managerName").value.trim();
-            const startDate = document.getElementById("mp-startDate").value;
-            const endDate = calcPlus30Days(startDate);
-            const rocStartDate = toRocDateString(startDate);
-
-            document.querySelectorAll(".bind-caseId").forEach((el) => (el.textContent = caseId));
-            document.querySelectorAll(".bind-empName").forEach((el) => (el.textContent = empName || "—"));
-            document.querySelectorAll(".bind-empId").forEach((el) => (el.textContent = empId || "—"));
-            document.querySelectorAll(".bind-store").forEach((el) => (el.textContent = store));
-            document.querySelectorAll(".bind-role").forEach((el) => (el.textContent = role));
-            document.querySelectorAll(".bind-hireDate").forEach((el) => (el.textContent = hireDate || "—"));
-            document.querySelectorAll(".bind-managerName").forEach((el) => (el.textContent = managerName || "—"));
-            document.querySelectorAll(".bind-startDate").forEach((el) => (el.textContent = startDate || "—"));
-            document.querySelectorAll(".bind-rocStartDate").forEach((el) => (el.textContent = rocStartDate));
-            document.querySelectorAll(".bind-endDate").forEach((el) => (el.textContent = endDate || "—"));
-
-            const notifyInput = document.getElementById("pip01-notifyDate");
-            if (notifyInput && startDate) {
-                notifyInput.value = startDate;
-            }
-            syncPip04DateWithWeek(currentPip04Week, false);
             syncPrintTextBlocks();
         };
 
@@ -2474,6 +2604,14 @@
             document.getElementById("libraryDrawer").classList.add("hidden");
         };
 
+        window.toggleCaseTreeNode = function (parentKey) {
+            expandedTreeNodes[parentKey] = !expandedTreeNodes[parentKey];
+            const childBox = document.getElementById(`tree-children-${parentKey}`);
+            const arrowEl = document.getElementById(`tree-arrow-${parentKey}`);
+            if (childBox) childBox.classList.toggle("hidden", !expandedTreeNodes[parentKey]);
+            if (arrowEl) arrowEl.textContent = expandedTreeNodes[parentKey] ? "▼" : "▶";
+        };
+
         document.getElementById("login-form").addEventListener("submit", function (e) {
             e.preventDefault();
             window.unlockSystem();
@@ -2802,6 +2940,7 @@
             window.handleMasterProfileChange();
             window.autoExpandAllTextareas();
         }
+
         window.savePip04WeekStandalone = async function (weekLabel, weekSnapshot, notify = false) {
             if (!weekLabel || !weekSnapshot) return;
             const baseCaseId = (document.getElementById("mp-caseId").value.trim() || "PIP-2026-001").replace(/[\/\\#?]/g, "_");
@@ -2924,27 +3063,90 @@
             writeLocalBackupMap(casesMap);
             updateFirebaseStatus(cloudFetched, cloudFetched ? "雲端已連線" : "本機檔案模式");
 
-            const keys = Object.keys(casesMap);
-            if (badge) badge.textContent = keys.length;
+            // 整理主樹列與週次追蹤子樹列（例如 PIP-2026-001 與 PIP-2026-001_W1）
+            const parentGroups = {};
+            const orphanWeekly = [];
+
+            Object.keys(casesMap).forEach((key) => {
+                const item = casesMap[key] || {};
+                const weekMatch = key.match(/^(.+)_W(\d+)$/);
+                if (item.docType === "PIP-04-WEEKLY" || weekMatch) {
+                    const parentId = item.parentCaseId || (weekMatch ? weekMatch[1] : "");
+                    const wNum = item.weekNum || (weekMatch ? parseInt(weekMatch[2], 10) : 1);
+                    if (parentId) {
+                        if (!parentGroups[parentId]) {
+                            parentGroups[parentId] = { parentKey: parentId, parentData: null, children: [] };
+                        }
+                        parentGroups[parentId].children.push({ key, weekNum: wNum, data: item });
+                    } else {
+                        orphanWeekly.push({ key, data: item });
+                    }
+                } else {
+                    if (!parentGroups[key]) {
+                        parentGroups[key] = { parentKey: key, parentData: item, children: [] };
+                    } else {
+                        parentGroups[key].parentData = item;
+                    }
+                }
+            });
+
+            const parentKeys = Object.keys(parentGroups);
+            if (badge) badge.textContent = parentKeys.length + orphanWeekly.length;
 
             if (!listContainer) return;
-            if (keys.length === 0) {
+            if (parentKeys.length === 0 && orphanWeekly.length === 0) {
                 listContainer.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">尚無已儲存的員工檔案，請填寫主檔後點擊「儲存雲端」。</div>`;
                 return;
             }
 
-            listContainer.innerHTML = keys
-                .map((key) => {
-                    const c = casesMap[key] || {};
+            let html = parentKeys
+                .map((pKey) => {
+                    const group = parentGroups[pKey];
+                    const fallbackChild = group.children[0]?.data || {};
+                    const c = group.parentData || fallbackChild;
                     const p = c.profile || {};
                     const sigCount = c.signaturesData ? Object.keys(c.signaturesData).length : 0;
                     const updatedStr = c.updatedAtTw || (c.updatedAtIso ? c.updatedAtIso.replace("T", " ").substring(0, 16) : "");
+                    const childrenSorted = group.children.sort((a, b) => a.weekNum - b.weekNum);
+                    const hasChildren = childrenSorted.length > 0;
+                    const isExpanded = Boolean(expandedTreeNodes[pKey]);
+
+                    const childrenHtml = hasChildren
+                        ? `<div id="tree-children-${pKey}" class="${isExpanded ? "" : "hidden"} mt-2 pl-3 border-l-2 border-amber-400 space-y-1.5">
+                            ${childrenSorted.map((ch) => {
+                                const chData = ch.data || {};
+                                const chUpdated = chData.updatedAtTw || "";
+                                return `
+                                    <div class="flex items-center justify-between gap-2 bg-amber-50/60 hover:bg-amber-100/70 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                                        <div class="min-w-0">
+                                            <div class="flex items-center gap-1.5 flex-wrap">
+                                                <span class="text-amber-700 font-bold">└</span>
+                                                <span class="font-mono text-[11px] font-bold text-[#92400E]">${ch.key}</span>
+                                                <span class="text-[10px] bg-white border border-amber-300 text-amber-900 px-1.5 py-0 rounded font-semibold">${chData.weekLabel || `第 ${ch.weekNum} 週`}</span>
+                                                <span class="text-[10px] text-slate-600 font-mono">${chData.trackDate || ""}</span>
+                                            </div>
+                                            ${chUpdated ? `<p class="text-[9.5px] text-slate-500 pl-3.5">更新：${chUpdated}</p>` : ""}
+                                        </div>
+                                        <button type="button" onclick="window.loadCloudCase('${ch.key}')" class="px-2 py-0.5 text-[11px] font-semibold bg-amber-600 hover:bg-amber-700 text-white rounded shrink-0">載入週表</button>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>`
+                        : "";
+
                     return `
-                        <div class="border border-slate-200 hover:border-[#B45309] rounded-xl p-3 bg-white shadow-2xs transition space-y-2">
+                        <div class="border border-slate-200 hover:border-[#B45309] rounded-xl p-3 bg-white shadow-2xs transition space-y-1.5">
                             <div class="flex items-start justify-between gap-2">
-                                <div>
+                                <div class="min-w-0 flex-1">
                                     <div class="flex items-center gap-1.5 flex-wrap">
-                                        <span class="font-mono text-xs font-bold text-[#B45309] bg-amber-50 px-2 py-0.5 rounded border border-amber-200">${p.caseId || key}</span>
+                                        ${hasChildren
+                                            ? `<button type="button" onclick="window.toggleCaseTreeNode('${pKey}')" class="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#B45309] bg-amber-50 hover:bg-amber-100 px-2 py-0.5 rounded border border-amber-300">
+                                                <span id="tree-arrow-${pKey}" class="text-[10px]">${isExpanded ? "▼" : "▶"}</span>
+                                                <span>${pKey}</span>
+                                                <span class="text-[10px] bg-amber-600 text-white px-1 rounded-full">${childrenSorted.length}週</span>
+                                               </button>`
+                                            : `<span class="font-mono text-xs font-bold text-[#B45309] bg-amber-50 px-2 py-0.5 rounded border border-amber-200">${p.caseId || pKey}</span>`
+                                        }
                                         <span class="text-sm font-bold text-slate-900">${p.empName || "（未命名員工）"}</span>
                                         <span class="text-xs text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">${p.role || "一般員工"}</span>
                                     </div>
@@ -2952,13 +3154,37 @@
                                     <p class="text-[10px] text-slate-500 font-medium">最後更新：${updatedStr} (${c.updatedBy || "主管"})</p>
                                 </div>
                             </div>
-                            <div class="flex items-center justify-end gap-2 pt-1 border-t border-slate-100">
-                                <button type="button" onclick="window.loadCloudCase('${key}')" class="px-3 py-1 text-xs font-semibold bg-[#0F172A] hover:bg-slate-700 text-white rounded-lg transition">載入此員工檔案</button>
+                            ${childrenHtml}
+                            <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                                ${hasChildren
+                                    ? `<button type="button" onclick="window.toggleCaseTreeNode('${pKey}')" class="text-[11px] font-semibold text-amber-800 hover:underline">展開／收合每週子紀錄 (${childrenSorted.length})</button>`
+                                    : `<span></span>`
+                                }
+                                <button type="button" onclick="window.loadCloudCase('${pKey}')" class="px-3 py-1 text-xs font-semibold bg-[#0F172A] hover:bg-slate-700 text-white rounded-lg transition">載入此員工主檔</button>
                             </div>
                         </div>
                     `;
                 })
                 .join("");
+
+            if (orphanWeekly.length > 0) {
+                html += orphanWeekly
+                    .map(({ key, data }) => {
+                        const p = data.profile || {};
+                        return `
+                            <div class="border border-slate-200 rounded-xl p-2.5 bg-slate-50 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="font-mono text-xs font-bold text-[#B45309]">${key}</span>
+                                    <span class="text-xs font-bold text-slate-800 ml-1">${p.empName || ""}</span>
+                                </div>
+                                <button type="button" onclick="window.loadCloudCase('${key}')" class="px-2.5 py-1 text-xs font-semibold bg-slate-800 text-white rounded-lg">載入</button>
+                            </div>
+                        `;
+                    })
+                    .join("");
+            }
+
+            listContainer.innerHTML = html;
         };
 
         window.loadCloudCase = async function (docId) {
